@@ -1,0 +1,39 @@
+name: noisemeter
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  app_core:
+    path: ../packages/app_core
+  flutter:
+    sdk: flutter
+  flutter_foreground_task: ^11.0.3
+  gal: ^3.0.2
+  path_provider: ^2.1.6
+  permission_handler: ^12.0.1
+  record: ^7.2.0
+  share_plus: ^13.3.1
+  shared_preferences: ^2.5.6
+  wakelock_plus: ^1.8.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+
+# 앱 아이콘: dart run flutter_launcher_icons (원본 assets/icon/, 파일은 tools/make_icon_assets.py로 만듦)
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/icon/icon.png
+  adaptive_icon_background: "#111418"
+  adaptive_icon_foreground: assets/icon/foreground.png
+  min_sdk_android: 24

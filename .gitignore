@@ -1,0 +1,20 @@
+# 서명 키·비밀번호: 절대 git에 올리지 않는다(다른 PC로는 직접 복사)
+keys/
+*.jks
+*.keystore
+key.properties
+
+# 빌드 산출물·캐시(각 앱 .gitignore와 겹쳐도 둔다)
+**/build/
+**/.dart_tool/
+**/android/.gradle/
+**/android/local.properties
+**/.flutter-plugins-dependencies
+**/*.iml
+**/.idea/
+
+# AAB·APK를 풀어 본 찌꺼기(앱 폴더 최상위에 생기면 안 됨)
+*/BUNDLE-METADATA/
+*/BundleConfig.pb
+*/META-INF/
+*/base/

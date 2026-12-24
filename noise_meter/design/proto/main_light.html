@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소음 측정기</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;background:var(--bg);color:var(--ink)}
+.dark{--bg:#191B1C;--ink:#F2F2EE;--soft:#B3B5B2;--muted:#919491;--line:#353839;--tick:#505354;--trace:#BDC0BD;--accent:#FF865D;--on:#261810;--ad:#17191A}
+.light{--bg:#F8F8F5;--ink:#212322;--soft:#535653;--muted:#686C68;--line:#D9DAD5;--tick:#C2C4BF;--trace:#585D59;--accent:#B94219;--on:#FFFFFF;--ad:#F2F3EF}
+.app{max-width:460px;min-height:100svh;margin:auto;display:flex;flex-direction:column}
+header{flex:none;height:72px;display:flex;align-items:center;justify-content:space-between;margin:0 24px;border-bottom:1px solid var(--line)}
+h1,h2,p{margin:0}
+h1{white-space:nowrap;font-size:20px;letter-spacing:-.8px;font-weight:700}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.settings{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-right:-10px;color:var(--soft)}
+main{padding:32px 24px 24px;flex:1;display:flex;flex-direction:column}
+.eyebrow,.axis,.tab,.advert{font-size:12px;line-height:16px}
+.eyebrow{color:var(--soft);font-weight:400}
+.reading{display:flex;align-items:baseline;gap:8px;margin:4px 0;font-size:112px;line-height:1.12;font-weight:500;letter-spacing:-7px}
+.unit{color:var(--soft);font-size:32px;letter-spacing:-1px;font-weight:400}
+.description{font-size:16px;color:var(--soft)}
+.scale{margin:24px 0}
+.scale svg,.plot svg{width:100%;display:block;overflow:visible}
+.axis .mid{position:absolute;left:50%;transform:translateX(-50%)}
+.axis{position:relative;display:flex;justify-content:space-between;color:var(--muted);margin-top:4px}
+.stats{margin:0;display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
+.stats div{width:33.33%;padding-left:20px;border-left:1px solid var(--line)}
+.stats div:first-child{padding:0;border:0}
+dt{font-size:12px;color:var(--soft)}
+dd{font-size:32px;line-height:1.25;font-weight:500;letter-spacing:-1px;margin:4px 0 0}
+dd small{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:4px}
+.history{margin:24px 0 16px}
+h2{font-size:16px;letter-spacing:-.4px;font-weight:600}
+.plot{margin:12px 0 0}
+.plot text{fill:var(--muted);font-size:12px}
+.start{width:100%;height:56px;border-radius:8px;background:var(--accent);color:var(--on);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto}
+.start svg{width:18px;height:18px}
+footer{flex:none;border-top:1px solid var(--line)}
+.ad-slot{padding:12px 0;background:var(--ad)}
+.advert{margin:auto;width:320px;height:50px;border:1px solid var(--line);color:var(--muted);display:flex;align-items:center;justify-content:center}
+nav{border-top:1px solid var(--line);display:flex;height:64px}
+.tab{flex-direction:column;height:63px;width:50%;display:flex;align-items:center;justify-content:center;gap:4px;color:var(--muted)}
+.tab[aria-current]{color:var(--ink);font-weight:700}
+</style></head>
+<body class="light"><div class="app">
+<header><h1>소음 측정기</h1><button class="settings" aria-label="설정"><svg width="24" height="24" fill="none" stroke="var(--soft)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="m9.8 3-.6 2.2-1.5.9-2.2-.6-2.2 3.8 1.6 1.6v2.2l-1.6 1.6 2.2 3.8 2.2-.6 1.5.9.6 2.2h4.4l.6-2.2 1.5-.9 2.2.6 2.2-3.8-1.6-1.6v-2.2l1.6-1.6-2.2-3.8-2.2.6-1.5-.9-.6-2.2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</header>
+<main><section aria-label="현재 측정값"><p class="eyebrow">현재 소음</p><div class="reading">52<span class="unit">dB</span></div><p class="description">보통 대화 정도</p>
+<div class="scale"><svg id="ruler" viewBox="0 0 364 26" role="img" aria-label="0에서 100 데시벨 중 현재 52 데시벨">
+  <path d="M2 24V5 M9.2 24V12 M16.4 24V12 M23.6 24V12 M30.8 24V12 M38 24V5 M45.2 24V12 M52.4 24V12 M59.6 24V12 M66.8 24V12 M74 24V5 M81.2 24V12 M88.4 24V12 M95.60 24V12 M102.8 24V12 M110 24V5 M117.2 24V12 M124.4 24V12 M131.6 24V12 M138.8 24V12 M146 24V5 M153.20 24V12 M160.4 24V12 M167.6 24V12 M174.8 24V12 M182 24V5" stroke="var(--soft)" stroke-width="2"/>
+  <path d="M189.20 24V0" stroke="var(--accent)" stroke-width="4"/>
+  <path d="M196.4 24V12 M203.6 24V12 M210.8 24V12 M218 24V5 M225.20 24V12 M232.4 24V12 M239.6 24V12 M246.8 24V12 M254 24V5 M261.2 24V12 M268.40 24V12 M275.6 24V12 M282.8 24V12 M290 24V5 M297.2 24V12 M304.40 24V12 M311.6 24V12 M318.8 24V12 M326 24V5 M333.2 24V12 M340.40 24V12 M347.6 24V12 M354.8 24V12 M362 24V5" stroke="var(--tick)" stroke-width="2"/>
+</svg><div class="axis"><span>0</span><span class="mid">50</span><span>100 dB</span></div></div></section>
+<dl class="stats" aria-label="이번 측정 통계"><div><dt>최소</dt><dd>38<small>dB</small></dd></div><div><dt>평균</dt><dd>47<small>dB</small></dd></div><div><dt>최대</dt><dd>61<small>dB</small></dd></div></dl>
+<section class="history"><h2>최근 30초</h2><figure class="plot"><svg id="chart" viewBox="0 0 364 126" role="img" font-family="Noto Sans KR" font-size="12" fill="var(--muted)" aria-label="최근 30초 소음 변화, 최대 61 데시벨"><path d="M28 80H360" stroke="var(--line)" stroke-dasharray="3 4"/>
+  <text x="0" y="84">40</text>
+  <path d="M28 52H360" stroke="var(--line)" stroke-dasharray="3 4"/>
+  <text x="0" y="56">50</text>
+  <path d="M28 24H360" stroke="var(--line)" stroke-dasharray="3 4"/>
+  <text x="0" y="28">60</text>
+  <path d="M28 68.8 L33.44 66 L38.89 66 L44.33 71.6 L49.77 63.2 L55.21 68.8 L60.66 57.6 L66.10 54.80 L71.54 66 L76.98 60.40 L82.43 63.2 L87.87 74.4 L93.31 68.8 L98.75 71.6 L104.20 85.6 L109.64 68.8 L115.08 66 L120.52 66 L125.97 57.6 L131.41 63.2 L136.85 60.40 L142.30 66 L147.74 57.6 L153.18 63.2 L158.62 57.6 L164.07 52 L169.51 60.40 L174.95 63.2 L180.39 54.80 L185.84 52 L191.28 60.40 L196.72 63.2 L202.16 66 L207.61 60.40 L213.05 63.2 L218.49 57.6 L223.93 46.40 L229.38 54.80 L234.82 49.2 L240.26 35.2 L245.70 21.20 L251.15 46.40 L256.59 40.80 L262.03 54.80 L267.48 60.40 L272.92 57.6 L278.36 66 L283.80 68.8 L289.25 60.40 L294.69 66 L300.13 66 L305.57 57.6 L311.02 60.40 L316.46 54.80 L321.90 63.2 L327.34 66 L332.79 63.2 L338.23 52 L343.67 60.40 L349.11 54.80 L354.56 57.6 L360 46.40" fill="none" stroke="var(--trace)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="246" y="12" text-anchor="middle">61</text><circle cx="360" cy="46.40" r="3" fill="var(--accent)"/>
+  <text x="28" y="120">30초 전</text><text x="362" y="120" text-anchor="end">현재</text></svg>
+</figure></section>
+<button class="start"><svg width="18" height="18" fill="none" stroke="var(--on)" stroke-width="1.6" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="3.6" fill="var(--on)" stroke="none"/></svg><span>기록 시작</span></button>
+</main><footer><div class="ad-slot"><div class="advert">광고</div></div>
+<nav aria-label="하단 메뉴"><button class="tab" aria-current="page"><svg width="24" height="24" fill="none" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></svg><span>측정</span></button><button class="tab"><svg width="24" height="24" fill="none" stroke="var(--muted)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M6 3.5h12a1 1 0 0 1 1 1v16H6a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg><span>기록</span></button></nav></footer></div>
+<script>if(new URLSearchParams(location.search).get('theme')==='light')document.body.className='light';</script></body></html>
