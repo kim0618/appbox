@@ -26,7 +26,15 @@
 - 구글 그룹: 폼다 Aside 프로필(tjd6189)로 그룹스 로그인됨. 기존 그룹 `dueguard-testers`. 앱마다 그룹 새로 만든다.
 - DueGuard 교훈: 출시 신청 3번 반려 → 테스터 의견 받아 업데이트한 뒤 통과. **테스트 기간에 의견 반영 업데이트 1회를 꼭 넣는다.**
 
-## 3. 맞품앗이: 에뮬레이터 Tester_Play
+## 3. 맞품앗이: 사용자 폰(12/24부터 기본)
+- 1건 완료 = ① 그 글의 구글 그룹 가입 + 테스터 등록 ② 사용자 폰에 설치 ③ 실행·알림 거부·인증 캡처 ④ 홈 첫 쪽 "테스터" 폴더로 이동 ⑤ 그 글에 인증 캡처+우리 링크 댓글(문구 승인 뒤). 매일 켜기는 사용자가 폰에서.
+- ① 폼다 Aside(tjd6189): `groups.google.com/g/<그룹>`에서 "그룹 참여" → 뜨는 가입 창 안의 두 번째 "그룹 참여" 버튼(첫째는 페이지 버튼, "가입"은 메일 받기 칸 이름). 그다음 `play.google.com/apps/testing/<패키지>`에서 테스터 되기 → "You are a tester".
+- ② 폰(무선 디버깅, tjd6189): `adb shell am start -a android.intent.action.VIEW -d market://details?id=<패키지> -p com.android.vending`(-p 없으면 원스토어·갤럭시스토어 고르는 창) → uiautomator로 "설치" 위치 찾아 탭. `pm list packages`는 `--user 0`(보안 폴더 user 150 때문에 오류).
+- ③ 캡처는 `C:\Users\<윈도우 사용자>\Downloads\appbox_cafe\<글번호>_<앱>.png`.
+- ④ 새 앱은 홈에 안 생기고 앱 서랍에만 있다. 앱 서랍에서 길게 눌러 홈의 "테스터" 폴더로 끌어 놓는다.
+- 무선 디버깅이 끊기면(화면 꺼짐 등 포트 바뀜) 사용자에게 페어링 코드만 받고, `nc -z`로 30000~49999 포트를 훑어 `adb pair <ip>:<포트> <코드>`가 되는 포트를 찾은 뒤, 나머지 열린 포트로 `adb connect`(페어링 포트와 연결 포트는 다름).
+
+## 3-1. (예전) 에뮬레이터 Tester_Play
 - AVD `Tester_Play`: android-35 google_apis_playstore, 720x1280, RAM 3GB, CPU 4. 플레이스토어에 tjd6189 로그인 완료(2026-12-22).
 - 켜기:
   ```

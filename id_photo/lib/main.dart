@@ -13,7 +13,7 @@ Future<void> main() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await AppInfo.init(
     appName: '증명사진',
-    privacyUrl: 'https://example.com/privacy', // TODO: 노션 개인정보처리방침 주소
+    privacyUrl: 'https://intelligent-microwave-619.notion.site/4407bad770ff806985fedc1f7369a477',
     contactEmail: 'tjd6189@gmail.com',
   );
   runApp(const IdPhotoApp());

@@ -14,7 +14,7 @@ Future<void> main() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await AppInfo.init(
     appName: '타임스탬프 카메라',
-    privacyUrl: 'https://example.com/privacy', // TODO: 노션 개인정보처리방침 주소
+    privacyUrl: 'https://intelligent-microwave-619.notion.site/4407bad770ff80e98fc5e604f5ccf5d1',
     contactEmail: 'tjd6189@gmail.com',
   );
   await Store.init();

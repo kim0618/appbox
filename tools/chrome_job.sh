@@ -18,4 +18,4 @@ trap '(cd /mnt/c/Users/$WINUSER && powershell.exe -NoProfile -ExecutionPolicy By
 powershell.exe -NoProfile -Command "Start-Process chrome.exe -ArgumentList '--new-window','data:text/html,<title>claude-job</title>'"; sleep 3
 (cd /mnt/c/Users/$WINUSER && powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$CW" mark "$SNAP" >/dev/null)
 TL=""; for t in $TOOLS; do TL="$TL '$t'"; done
-(cd /mnt/c/Users/$WINUSER && powershell.exe -NoProfile -Command "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; \$p = Get-Content -Raw -Encoding UTF8 'C:\Users\$WINUSER\Downloads\claude-chrome\jsb-job-appbox\prompt.txt'; \$p | & '$EXE_WIN' --chrome -p --output-format text --max-turns 220 --allowedTools $TL" 2>&1 | grep -v "^Permission allow rule")
+(cd /mnt/c/Users/$WINUSER && powershell.exe -NoProfile -Command "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; \$p = Get-Content -Raw -Encoding UTF8 'C:\Users\\$WINUSER\Downloads\claude-chrome\jsb-job-appbox\prompt.txt'; \$p | & '$EXE_WIN' --chrome -p --output-format text --max-turns 220 --allowedTools $TL" 2>&1 | grep -v "^Permission allow rule")
