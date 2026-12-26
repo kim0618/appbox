@@ -1,0 +1,28 @@
+name: mosaic
+description: "모자이크·블러: 얼굴 자동 가리기와 손으로 칠하기 (appbox 4번 앱)"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  app_core:
+    path: ../packages/app_core
+  flutter:
+    sdk: flutter
+  gal: ^3.0.2
+  google_mlkit_face_detection: ^1.0.3
+  image: ^4.14.0
+  image_picker: ^1.2.4
+  path_provider: ^2.1.6
+  share_plus: ^13.3.1
+  shared_preferences: ^2.5.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

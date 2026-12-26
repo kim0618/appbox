@@ -32,3 +32,9 @@
 - 개인정보처리방침(노션): https://intelligent-microwave-619.notion.site/4407bad770ff80d9a8a6d81f96458ad4
 - 포그라운드 서비스 시연 영상(러브타로 유튜브, 일부공개): [비공개:소음 측정기 FGS 시연 영상(러브타로 유튜브 일부공개)]
 - 버전 코드 1은 이미 콘솔에 올라갔다. 다음 AAB는 `pubspec.yaml`의 `version: 1.0.x+2`부터.
+
+## 5. 집 PC에서 한 것 (2026-12-26)
+- Flutter는 프로젝트를 만든 버전(3.44.7, 커밋 84fc5cb)에 맞춘다. 최신(3.50)은 Gradle 9.3.1 이상을 요구해 빌드가 깨진다. `git clone --depth 1 -b stable https://github.com/flutter/flutter.git ~/flutter` 뒤 `git fetch --depth 1 origin 84fc5cbb223bc12f83d65b647ff8a56caf779ffd && git checkout 84fc5cb…`.
+- sudo가 없어 `unzip`이 없으면 Flutter가 멈춘다 → `apt-get download unzip && dpkg -x` 로 꺼내 `~/.local/bin/unzip`에 둠.
+- 폰트: 구글 폰트 CSS(`fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700`)의 ttf 두 개를 `~/.local/share/fonts/NotoSansKR-Regular.ttf`, `gfonts/NotoSansKR-Bold.ttf`로 받으면 기존 골든과 그대로 맞는다.
+- Aside가 없으면 콘솔·키워드사운드는 **별도 프로필 윈도우 크롬**으로: `chrome.exe --user-data-dir=C:\Users\<사용자>\appbox-chrome --remote-debugging-port=9333` 으로 새 창을 띄우고(평소 크롬은 끄지 않음), 그 창에서 사용자가 한 번 로그인. 윈도우 쪽 `node`로 `http://127.0.0.1:9333`(CDP)에 붙어 읽는다(WSL에서는 윈도우 127.0.0.1에 못 붙음). 스크립트는 `C:\Users\<사용자>\appbox-cdp\`(git 밖).
