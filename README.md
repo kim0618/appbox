@@ -5,7 +5,8 @@
 ## 지금 상태 (2026-12-26)
 - **12/26 확인: 세 앱 모두 비공개 테스트 검토 통과**(게시 개요에 검토 중 없음, 참여 링크 3개 모두 초대 화면 열림). 테스터 0명 → 카페 맞품으로 12명+·14일 시작이 다음 일.
 - 12/26 다음 앱 재조사(docs/02 6절) 뒤 **4번 모자이크·블러(`mosaic/`) 1차 개발 끝**(시험 20개 통과, 디버그 빌드). 실기기 확인·출시 준비 남음.
-- 12/26 집 PC 세팅: Flutter 3.44.7을 `~/flutter`에 따로 설치(기존 `~/dev/flutter` 3.27은 다른 프로젝트용), 서명 키 드라이브에서 복사. 이 PC엔 Aside 없음 → 콘솔은 별도 프로필 크롬(디버그 포트)으로 읽음([docs/07-new-pc.md](docs/07-new-pc.md) 5절).
+- **다음 할 일(모자이크)**: ① 아이콘 고르기(후보 `mosaic/design/icon/candidate_A.png`=사람 실루엣+얼굴 반 모자이크(추천), `candidate_B.png`=픽셀 블록 얼굴) → `tools/make_icon_assets.py`로 적용 → `python3 mosaic/store/make_store_images.py`로 그래픽 이미지 ② 정식판 폰 실행 확인(코드 줄임) ③ 노션 방침 공개·콘솔 등록(승인 뒤). 서명 키 `keys/mosaic-upload.jks`+`mosaic.properties`는 드라이브 `appbox/keys/`에 사본 있음(12/26, 해시 일치).
+- 12/26 집 PC 세팅: Flutter 3.44.7을 `~/flutter`에 따로 설치(기존 `~/dev/flutter` 3.27은 다른 프로젝트용), 서명 키 드라이브에서 복사. 이 PC엔 Aside 없음 → 콘솔은 별도 프로필 크롬(디버그 포트)으로 읽음([docs/07-new-pc.md](docs/07-new-pc.md) 5절, 스크립트 `tools/cdp/`).
 
 ### 12/24까지
 - 조사와 앱 순서 결정 끝. 앱 3개 1차 개발 끝(타임스탬프 카메라 12/23 추가).
@@ -46,6 +47,6 @@ appbox/
   id_photo/        2번 앱
   timestamp_cam/   3번 앱
   mosaic/          4번 앱 (12/26)
-  tools/           아이콘 만들기, 윈도우 크롬 자동화(chrome_job.sh)
+  tools/           아이콘 만들기, 윈도우 크롬 자동화(chrome_job.sh), 별도 프로필 크롬 읽기(cdp/)
   keys/            서명 키(git 제외, 직접 복사)
 ```
