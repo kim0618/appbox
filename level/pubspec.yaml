@@ -1,0 +1,25 @@
+name: level
+description: "수평계·각도기: 바닥 수평, 모서리 각도, 정밀 보정, 측정 기록 (appbox 5번 앱)"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  app_core:
+    path: ../packages/app_core
+  flutter:
+    sdk: flutter
+  path_provider: ^2.1.6
+  sensors_plus: ^7.0.0
+  shared_preferences: ^2.5.6
+  wakelock_plus: ^1.8.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

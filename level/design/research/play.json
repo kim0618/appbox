@@ -1,0 +1,538 @@
+[
+ {
+  "i": 0,
+  "id": "com.gamma.bubblelevel",
+  "title": "버블 레벨 - Bubble Level - 수평기",
+  "dev": "Gamma Play",
+  "installs": 19064852,
+  "score": 4.8875,
+  "ratings": 335665,
+  "released": "2015. 7. 28.",
+  "iap": false,
+  "ad": true,
+  "from": "수평계",
+  "lowN": 3,
+  "low": [
+   "쓰레",
+   "과거엔 어땠는지 모르겟으나 실행하자마자 전체화면 광고 30초씩 봐야되서 사용자 경험이 최악임",
+   "시작부터 광고"
+  ],
+  "shots": [
+   "p00_0.jpg",
+   "p00_1.jpg",
+   "p00_2.jpg"
+  ]
+ },
+ {
+  "i": 1,
+  "id": "com.hscnapps.bubblelevel",
+  "title": "수평계",
+  "dev": "HSCN Apps",
+  "installs": 1931466,
+  "score": 4.72,
+  "ratings": 9643,
+  "released": "2024. 7. 16.",
+  "iap": true,
+  "ad": false,
+  "from": "수평계",
+  "lowN": 0,
+  "low": [],
+  "shots": [
+   "p01_0.jpg",
+   "p01_1.jpg",
+   "p01_2.jpg"
+  ]
+ },
+ {
+  "i": 2,
+  "id": "kr.sira.level",
+  "title": "수평계 : Smart Level",
+  "dev": "Smart Tools co.",
+  "installs": 2778990,
+  "score": 4.748718,
+  "ratings": 7014,
+  "released": "2015. 7. 8.",
+  "iap": false,
+  "ad": true,
+  "from": "수평계",
+  "lowN": 2,
+  "low": [
+   "안맞아요",
+   "정확도가 많이떨어짐"
+  ],
+  "shots": [
+   "p02_0.jpg",
+   "p02_1.jpg",
+   "p02_2.jpg"
+  ]
+ },
+ {
+  "i": 3,
+  "id": "net.androgames.level",
+  "title": "수평계 – 경사계 및 각도기",
+  "dev": "PixelProse SARL",
+  "installs": 40396815,
+  "score": 4.6981134,
+  "ratings": 298035,
+  "released": "2010. 3. 20.",
+  "iap": true,
+  "ad": true,
+  "from": "수평계",
+  "lowN": 3,
+  "low": [
+   "영어에 둥근 것만 나와서 모르겠네. 어떻게 쓰는지...",
+   "조아요",
+   "저는 이앱으로 수평재면 정확하지 않네요. 다른 앱을 사용합니다.."
+  ],
+  "shots": [
+   "p03_0.jpg",
+   "p03_1.jpg",
+   "p03_2.jpg"
+  ]
+ },
+ {
+  "i": 4,
+  "id": "com.sensodroid.bubblelevel",
+  "title": "수평계 · 각도기 · 버블 레벨",
+  "dev": "Sensodroid Ltd - Digital scale",
+  "installs": 14540,
+  "released": "2026. 7. 19.",
+  "iap": true,
+  "ad": true,
+  "from": "수평계",
+  "lowN": 0,
+  "low": [],
+  "shots": [
+   "p04_0.jpg",
+   "p04_1.jpg",
+   "p04_2.jpg"
+  ]
+ },
+ {
+  "i": 5,
+  "id": "com.jee.level",
+  "title": "나침반 수평계 - GPS 좌표·진북",
+  "dev": "LemonClip",
+  "installs": 4174373,
+  "score": 4.725806,
+  "ratings": 41386,
+  "released": "2013. 1. 20.",
+  "iap": true,
+  "ad": true,
+  "from": "수평계",
+  "lowN": 4,
+  "low": [
+   "태블릿 폰 여러 기기에 나침반 종류별로 설치해 봤는데 왜 너만 엉뚱한 방향으로 나오냐",
+   "ㅗㅡㄷㆍ ㅡ ㅡㅡㅡ ㅡㅡㅡㅡㄷ 듣다 잘 응",
+   "대체로 정확해요",
+   "사용이어렵다"
+  ],
+  "shots": [
+   "p05_0.jpg",
+   "p05_1.jpg",
+   "p05_2.jpg"
+  ]
+ },
+ {
+  "i": 6,
+  "id": "org.nixgame.bubblelevel",
+  "title": "수준기, 수평계, 정신 수준",
+  "dev": "NixGame",
+  "installs": 8514505,
+  "score": 4.77,
+  "ratings": 99807,
+  "released": "2015. 5. 30.",
+  "iap": false,
+  "ad": true,
+  "from": "수평계",
+  "lowN": 2,
+  "low": [
+   "사용후 앱 닫을때 너무 불편",
+   "병실사욘시료율적인것같아요"
+  ],
+  "shots": [
+   "p06_0.jpg",
+   "p06_1.jpg",
+   "p06_2.jpg"
+  ]
+ },
+ {
+  "i": 7,
+  "id": "com.level.bubble.tool.office.pro",
+  "title": "수평계 - 각도기 & 경사계",
+  "dev": "Red cat studio-focused puzzle game",
+  "installs": 7744930,
+  "score": 4.9,
+  "ratings": 12894,
+  "released": "2023. 2. 26.",
+  "iap": true,
+  "ad": true,
+  "from": "수평계",
+  "lowN": 12,
+  "low": [
+   "광고 악성앱 수준",
+   "광고가 한번 사용할 시간 동안 수도 없이 나옵니다",
+   "심플하고 사용하기 편한데, 쿠팡광고가 계속 뜨고 종료하기가 힘들어요.",
+   "아쉽지만 실용성은..",
+   "광고 제거 유료했는데 광고가 나옴",
+   "수평이전혀 맞지가않네요",
+   "종료가 안되",
+   "사용감이불쾌하네요.화면어둡게바뀌고 사용중에 밝게 조절못하고.광고가너무자주뜸.",
+   "광고 겁나게많이뜸~쿠팡",
+   "왜 만들었을까 궁금하다",
+   "아주 쓰레기",
+   "광고......... 너무함."
+  ],
+  "shots": [
+   "p07_0.jpg",
+   "p07_1.jpg",
+   "p07_2.jpg"
+  ]
+ },
+ {
+  "i": 8,
+  "id": "com.suterazisiapplication",
+  "title": "수평계: 카메라, 각도기, 경사계",
+  "dev": "Harita Yapım",
+  "installs": 1,
+  "released": "2026. 12. 25.",
+  "iap": true,
+  "ad": true,
+  "from": "수평계",
+  "lowN": 0,
+  "low": [],
+  "shots": [
+   "p08_0.jpg",
+   "p08_1.jpg",
+   "p08_2.jpg"
+  ]
+ },
+ {
+  "i": 9,
+  "id": "com.ssbyte.engineer",
+  "title": "수평계 & 자 - 엔지니어 도구",
+  "dev": "SSByte",
+  "installs": 237,
+  "released": "2026. 10. 5.",
+  "iap": true,
+  "ad": true,
+  "from": "수평계",
+  "lowN": 0,
+  "low": [],
+  "shots": [
+   "p09_0.jpg",
+   "p09_1.jpg",
+   "p09_2.jpg"
+  ]
+ },
+ {
+  "i": 10,
+  "id": "kr.sira.protractor",
+  "title": "각도기 : Smart Protractor",
+  "dev": "Smart Tools co.",
+  "installs": 5207490,
+  "score": 4.83,
+  "ratings": 18108,
+  "released": "2010. 9. 11.",
+  "iap": false,
+  "ad": true,
+  "from": "각도기",
+  "lowN": 4,
+  "low": [
+   "갑뿐싸 이제 광고뜨네..",
+   "언젠가 부터 바로 닫혀 버려요.. 왜 그러죠??",
+   "광고심하네요",
+   "광고때문에 못쓰겠다"
+  ],
+  "shots": [
+   "p10_0.jpg",
+   "p10_1.jpg",
+   "p10_2.jpg"
+  ]
+ },
+ {
+  "i": 11,
+  "id": "com.romiick.protractor",
+  "title": "사진 각도기 - 각도 측정",
+  "dev": "Romiick LLC.",
+  "installs": 6359,
+  "score": 4.9411764,
+  "ratings": 92,
+  "released": "2026. 8. 4.",
+  "iap": true,
+  "ad": false,
+  "from": "각도기",
+  "lowN": 0,
+  "low": [],
+  "shots": [
+   "p11_0.jpg",
+   "p11_1.jpg",
+   "p11_2.jpg"
+  ]
+ },
+ {
+  "i": 12,
+  "id": "com.jrsoftworx.winkelmesser",
+  "title": "각도 측정기와 수평기 - 각도 쉽게 측정하기",
+  "dev": "Whatsticker",
+  "installs": 1152307,
+  "score": 4.682353,
+  "ratings": 5548,
+  "released": "2019. 1. 18.",
+  "iap": true,
+  "ad": true,
+  "from": "각도기",
+  "lowN": 0,
+  "low": [],
+  "shots": [
+   "p12_0.jpg",
+   "p12_1.jpg",
+   "p12_2.jpg"
+  ]
+ },
+ {
+  "i": 13,
+  "id": "oops.protractor2",
+  "title": "각도기",
+  "dev": "Galaxy studio apps",
+  "installs": 895608,
+  "score": 3.8703704,
+  "ratings": 2920,
+  "released": "2013. 12. 26.",
+  "iap": true,
+  "ad": true,
+  "from": "각도기",
+  "lowN": 8,
+  "low": [
+   "각도 한번 재는데 광고가 너무 짜증남",
+   "각도기가 7일무료? 그후에는 결제 해야된다는건가?",
+   "최악",
+   "쓰레기앱",
+   "각도하나재는데 2만원이요?",
+   "쓰레기",
+   "무료는 전체 화면 광고 뜹니다.",
+   "다운로드가않되네"
+  ],
+  "shots": [
+   "p13_0.jpg",
+   "p13_1.jpg",
+   "p13_2.jpg"
+  ]
+ },
+ {
+  "i": 14,
+  "id": "com.posko777.tools.protractor",
+  "title": "각도기",
+  "dev": "꿈꾸는 개발자.",
+  "installs": 1151,
+  "released": "2019. 11. 27.",
+  "iap": false,
+  "ad": true,
+  "from": "각도기",
+  "lowN": 0,
+  "low": [],
+  "shots": [
+   "p14_0.jpg",
+   "p14_1.jpg",
+   "p14_2.jpg"
+  ]
+ },
+ {
+  "i": 15,
+  "id": "com.mrgain.anglefinder",
+  "title": "각도기 & 수평기: 정밀 측정 도구",
+  "dev": "OneRack",
+  "installs": 27833,
+  "score": 4.8,
+  "ratings": 277,
+  "released": "2025. 6. 23.",
+  "iap": true,
+  "ad": false,
+  "from": "각도기",
+  "lowN": 0,
+  "low": [],
+  "shots": [
+   "p15_0.jpg",
+   "p15_1.jpg",
+   "p15_2.jpg"
+  ]
+ },
+ {
+  "i": 16,
+  "id": "com.lifeworkmore.protractor",
+  "title": "각도기 - 사진 각도 재기·기울기",
+  "dev": "IndieWay",
+  "installs": 309,
+  "released": "2026. 10. 14.",
+  "iap": false,
+  "ad": true,
+  "from": "각도기",
+  "lowN": 0,
+  "low": [],
+  "shots": [
+   "p16_0.jpg",
+   "p16_1.jpg",
+   "p16_2.jpg"
+  ]
+ },
+ {
+  "i": 17,
+  "id": "com.exeysoft.protractor",
+  "title": "Protractor - Measure Angles",
+  "dev": "Noadit, Inc.",
+  "installs": 3355,
+  "released": "2023. 5. 15.",
+  "iap": false,
+  "ad": false,
+  "from": "각도기",
+  "lowN": 0,
+  "low": [],
+  "shots": [
+   "p17_0.jpg",
+   "p17_1.jpg",
+   "p17_2.jpg"
+  ]
+ },
+ {
+  "i": 18,
+  "id": "com.eltacrew.measurekit",
+  "title": "각도기 나침반 - 수평기 조도계 소음측정기 줄자 데시벨",
+  "dev": "EltaCrew",
+  "installs": 196,
+  "released": "2026. 9. 11.",
+  "iap": true,
+  "ad": true,
+  "from": "각도기",
+  "lowN": 0,
+  "low": [],
+  "shots": [
+   "p18_0.jpg",
+   "p18_1.jpg",
+   "p18_2.jpg"
+  ]
+ },
+ {
+  "i": 19,
+  "id": "bubblelevel.level.leveltool.leveler",
+  "title": "Bubble Level - Level Tool",
+  "dev": "Simple Design Ltd.",
+  "installs": 3398993,
+  "score": 4.7923794,
+  "ratings": 38539,
+  "released": "Nov 7, 2021",
+  "iap": true,
+  "ad": true,
+  "from": "bubble level",
+  "lowN": 3,
+  "low": [
+   "좋아요",
+   "설치하고 1분만에 앱을 평가하라며 더이상 사용못하게 화면을 막아버리면 써본적도 없는데 무슨 평가를 하나?",
+   "언제나 윗쪽이 높게 나와서 반나절동안 헛일만 했네 완전 비추"
+  ],
+  "shots": [
+   "p19_0.jpg",
+   "p19_1.jpg",
+   "p19_2.jpg"
+  ]
+ },
+ {
+  "i": 20,
+  "id": "com.gamma.bubblelevel2",
+  "title": "Bubble Level PRO",
+  "dev": "Gamma Play",
+  "installs": 322990,
+  "score": 4.882653,
+  "ratings": 18625,
+  "released": "Jul 28, 2015",
+  "iap": false,
+  "ad": false,
+  "from": "bubble level",
+  "lowN": 0,
+  "low": [],
+  "shots": [
+   "p20_0.jpg",
+   "p20_1.jpg",
+   "p20_2.jpg"
+  ]
+ },
+ {
+  "i": 21,
+  "id": "bubble.level.ruler.pro",
+  "title": "Bubble Level PRO",
+  "dev": "1 Bit",
+  "installs": 145466,
+  "score": 4.3333335,
+  "ratings": 1510,
+  "released": "Feb 9, 2023",
+  "iap": false,
+  "ad": false,
+  "from": "bubble level",
+  "lowN": 1,
+  "low": [
+   "뭔 작동을 해야 평가를 하지..ㅋ"
+  ],
+  "shots": [
+   "p21_0.jpg",
+   "p21_1.jpg",
+   "p21_2.jpg"
+  ]
+ },
+ {
+  "i": 22,
+  "id": "com.splendapps.bubble",
+  "title": "Bubble Level: Water Level Tool",
+  "dev": "Splend Apps",
+  "installs": 1748145,
+  "score": 4.75,
+  "ratings": 31335,
+  "released": "Mar 28, 2024",
+  "iap": true,
+  "ad": true,
+  "from": "bubble level",
+  "lowN": 0,
+  "low": [],
+  "shots": [
+   "p22_0.jpg",
+   "p22_1.jpg",
+   "p22_2.jpg"
+  ]
+ },
+ {
+  "i": 23,
+  "id": "com.pocketcursor.pocketlevel",
+  "title": "Bubble Level: Pocket Level",
+  "dev": "PocketCursor",
+  "installs": 75,
+  "released": "Mar 11, 2026",
+  "iap": true,
+  "ad": false,
+  "from": "bubble level",
+  "lowN": 0,
+  "low": [],
+  "shots": [
+   "p23_0.jpg",
+   "p23_1.jpg",
+   "p23_2.jpg"
+  ]
+ },
+ {
+  "i": 24,
+  "id": "fr.avianey.level",
+  "title": "Bubble Level",
+  "dev": "PIXELPROSE SARL",
+  "installs": 684579,
+  "score": 4.280374,
+  "ratings": 12772,
+  "released": "Jun 28, 2017",
+  "iap": true,
+  "ad": false,
+  "from": "bubble level",
+  "lowN": 0,
+  "low": [],
+  "shots": [
+   "p24_0.jpg",
+   "p24_1.jpg",
+   "p24_2.jpg"
+  ]
+ }
+]

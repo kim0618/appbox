@@ -1,0 +1,52 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=412,initial-scale=1"><title>수평계 · 공구형</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#dddcd7;font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#202621}
+.app{width:412px;height:915px;margin:auto;background:#f5f4ef;padding:0 12px;overflow:hidden}
+.top{height:50px;display:flex;align-items:center;justify-content:space-between}
+.title{font-size:18px;font-weight:800}
+.tools{display:flex;gap:4px;flex:0 0 76px;justify-content:flex-end}
+.ico{width:36px;height:36px;border:0;background:none;display:grid;place-items:center}
+.ico svg,.mini svg,.primary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.modes{height:42px;border-bottom:1px solid #dbdcd6;display:grid;grid-template-columns:1fr 1fr;margin-bottom:8px}
+.mode{display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;color:#808580;font-weight:700;position:relative}
+.mode.on{color:#202621}
+.mode.on:after{content:"";position:absolute;bottom:-1px;width:74px;height:3px;border-radius:3px;background:#177e50}
+.auto{font-size:9px;color:#177e50;background:#e2f0e8;padding:2px 5px;border-radius:7px}
+.card{background:#fff;border:1px solid #dedfd9;border-radius:15px}
+.cardhead{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 12px 0;font-size:13px;font-weight:800}
+.unit{font-size:10px;color:#8a8f8b;font-weight:500}
+.toolcard{height:345px}
+.toolboard{position:relative;height:277px;margin:6px 12px 0;background:#f8f8f5;border:1px solid #e5e6e1;border-radius:12px}
+.round{position:absolute;left:67px;top:15px;width:210px;height:210px}
+.vial-h{position:absolute;left:77px;bottom:12px;width:190px;height:33px}
+.vial-v{position:absolute;right:13px;top:62px;width:33px;height:150px}
+.caption{position:absolute;left:14px;bottom:18px;color:#7e847f;font-size:10px}
+.reading{height:146px;margin-top:8px;padding-top:10px}
+.values{display:grid;grid-template-columns:1fr 1fr}
+.read{padding:0 16px}
+.read+.read{border-left:1px solid #e5e6e1}
+.label{font-size:11px;color:#7a817c;font-weight:700}
+.value{font-size:40px;font-weight:850;line-height:47px;letter-spacing:-1.5px}
+.value small{font-size:16px;letter-spacing:0}
+.value.orange{color:#b86621}
+.message{height:34px;margin:5px 12px 0;border-top:1px solid #ecece7;display:flex;align-items:end;justify-content:space-between;font-size:12px;font-weight:800;color:#a95d1d}
+.message span:last-child{font-size:10px;font-weight:600;color:#848a85}
+.metrics{height:75px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr 1fr;padding:11px 4px}
+.metric{padding:0 10px}
+.metric+.metric{border-left:1px solid #e5e6e1}
+.metric span{display:block;font-size:10px;color:#7a817c;margin-bottom:6px}
+.metric strong{font-size:17px}
+.metric small{font-size:10px}
+.ok{color:#177e50;font-size:14px!important}
+.actions{height:47px;display:flex;justify-content:space-between;align-items:center}
+.sub{display:flex}
+.mini{height:36px;border:0;background:none;padding:0 10px;font:700 12px inherit;display:flex;align-items:center;gap:6px;color:#49514c}
+.mini svg{width:17px}
+.notice{font-size:10px;color:#177e50;font-weight:700}
+.primary{height:49px;width:100%;border:0;border-radius:13px;background:#177e50;color:#fff;font:800 15px inherit;display:flex;justify-content:center;align-items:center;gap:8px}
+.ad{width:320px;height:50px;margin:8px auto;border:1px solid #deddd7;border-radius:5px;background:#efeee9;color:#aaa9a2;display:grid;place-items:center;font-size:10px}
+
+</style></head><body><main class="app"><header class="top"><div class="title">수평계</div><div class="tools"><button class="ico" aria-label="기록"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></button><button class="ico" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-1-.5-1.3.7-2-2.1-2.1-2 .7-1.3-.5-1-2h-3l-1 2-1.3.5-2-.7-2.1 2.1.7 2-.5 1.3-2 1v3l2 1 .5 1.3-.7 2 2.1 2.1 2-.7 1.3.5 1 2h3l1-2 1.3-.5 2 .7 2.1-2.1-.7-2 .5-1.3z"/></svg></button></div></header><nav class="modes"><div class="mode on">바닥 수평 <span class="auto">자동</span></div><div class="mode">모서리 각도</div></nav>
+<section class="card toolcard"><div class="cardhead"><span>정밀 수평 판</span><span class="unit">측정 범위 ±5°</span></div><div class="toolboard"><svg class="round" viewBox="0 0 220 220"><circle cx="110" cy="110" r="104" fill="#fff" stroke="#cfd3ce"/><circle cx="110" cy="110" r="74" fill="none" stroke="#dfe2dd"/><circle cx="110" cy="110" r="44" fill="#edf5f0" stroke="#c3dacd"/><circle cx="110" cy="110" r="20" fill="none" stroke="#21875b" stroke-width="2"/><path d="M110 6v208M6 110h208" stroke="#bdc3be"/><g stroke="#8e9690"><path d="M110 6v10M110 204v10M6 110h10M204 110h10" stroke-width="2"/><path d="M36 36l8 8M176 176l8 8M184 36l-8 8M44 176l-8 8"/></g><path d="M110 110l35-13" stroke="#b86621" stroke-dasharray="3 3"/><circle cx="145" cy="97" r="16" fill="#fff" stroke="#b86621" stroke-width="3"/><circle cx="140" cy="92" r="4" fill="#f2d2b3"/><circle cx="110" cy="110" r="3" fill="#177e50"/></svg><svg class="vial-h" viewBox="0 0 190 33"><rect x="1" y="1" width="188" height="31" rx="15" fill="#fff" stroke="#cdd1cc"/><path d="M72 3v27M118 3v27" stroke="#b7bdb8"/><line x1="95" y1="4" x2="95" y2="29" stroke="#d5d8d4"/><circle cx="108" cy="16.5" r="11" fill="#fff" stroke="#b86621" stroke-width="2"/></svg><svg class="vial-v" viewBox="0 0 33 150"><rect x="1" y="1" width="31" height="148" rx="15" fill="#fff" stroke="#cdd1cc"/><path d="M3 56h27M3 94h27" stroke="#b7bdb8"/><line x1="4" y1="75" x2="29" y2="75" stroke="#d5d8d4"/><circle cx="16.5" cy="67" r="10" fill="#fff" stroke="#b86621" stroke-width="2"/></svg><span class="caption">높은 방향 69°</span></div></section>
+<section class="card reading"><div class="values"><div class="read"><div class="label">가로 · 좌우</div><div class="value orange">0.8<small>°</small></div></div><div class="read"><div class="label">세로 · 앞뒤</div><div class="value">0.3<small>°</small></div></div></div><div class="message"><span>오른쪽이 조금 높아요</span><span>수평까지 0.9°</span></div></section><section class="card metrics"><div class="metric"><span>기울기 합</span><strong>0.9<small>°</small></strong></div><div class="metric"><span>높은 방향</span><strong>→ 69<small>°</small></strong></div><div class="metric"><span>흔들림</span><strong class="ok">● 안정</strong></div></section>
+<div class="actions"><div class="sub"><button class="mini"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5M18 3v4h-4M20 12a8 8 0 01-14 5M6 21v-4h4"/></svg>정밀 보정</button><button class="mini"><svg viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 016 0v3"/></svg>값 고정</button></div><span class="notice">● 진동 켜짐</span></div><button class="primary"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-3-6 3z"/></svg>이 값 기록하기</button><div class="ad">광고</div></main></body></html>

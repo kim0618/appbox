@@ -1,0 +1,634 @@
+Reading additional input from stdin. Close stdin to start the turn.
+OpenAI Codex v0.180.0-alpha.5.1
+--------
+workdir: /home/tjd618/appbox/level/design
+model: gpt-5.6-sol
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2b5f9-a202-72a3-8670-3ccd9eb56684
+--------
+user
+You are a top mobile UI designer. Read brief_proto.md in this folder and follow it exactly. The first two attached images are OUR approved house style to match in quality and density; the last two are competitors to avoid. Final summary in Korean, 5 lines.
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+먼저 `brief_proto.md`와 현재 프로젝트 구조를 확인한 뒤, 승인된 하우스 스타일의 밀도·완성도를 기준으로 바로 구현하겠습니다. 경쟁작의 단순한 계기판/원색 중심 표현은 피하겠습니다.
+exec
+/bin/bash -lc "pwd && rg --files -g 'brief_proto.md' -g 'AGENTS.md' -g '"'!node_modules'"' | sort && printf '\\n-- top files --\\n' && rg --files -g '"'!node_modules'"' | sed -n '1,120p'" in /home/tjd618/appbox/level/design
+ succeeded in 0ms:
+/home/tjd618/appbox/level/design
+/bin/bash: line 1: rg: command not found
+
+-- top files --
+/bin/bash: line 1: rg: command not found
+
+exec
+/bin/bash -lc 'find .. -name AGENTS.md -o -name brief_proto.md; find . -maxdepth 2 -type f | sort | head -120' in /home/tjd618/appbox/level/design
+ succeeded in 0ms:
+../design/brief_proto.md
+./brief_main.md
+./brief_proto.md
+./gen_main.sh
+./log_main_A.png.txt
+./log_main_B.png.txt
+./log_main_C.png.txt
+./main_A.png
+./main_B.png
+./main_C.png
+./main_compare.png
+./proto/log.txt
+./ref/list.txt
+./ref/ours_house_style.png
+./ref/ours_mosaic.png
+./ref/r0_0.png
+./ref/r0_1.png
+./ref/r1_0.png
+./ref/r1_1.png
+./ref/r2_0.png
+./ref/r2_1.png
+./ref/r3_0.png
+./ref/r3_1.png
+./ref/r4_0.png
+./ref/r4_1.png
+./ref/r5_0.png
+./ref/r5_1.png
+./screens/00_all.png
+./screens/01_flat.html
+./screens/01_flat.png
+./screens/02_edge.html
+./screens/02_edge.png
+./screens/03_calibrate.html
+./screens/03_calibrate.png
+./screens/04_records.html
+./screens/04_records.png
+./screens/05_settings.html
+./screens/05_settings.png
+./screens/log.txt
+./shot.cjs
+
+exec
+/bin/bash -lc "sed -n '1,260p' brief_proto.md && printf '\\n-- gen --\\n' && sed -n '1,220p' gen_main.sh && printf '\\n-- existing html head --\\n' && sed -n '1,220p' screens/01_flat.html" in /home/tjd618/appbox/level/design
+ succeeded in 0ms:
+# 수평계 측정 화면 디자인 (다시)
+
+## 사용자 피드백 (가장 중요)
+- 1차 HTML 시안(screens/01~05)과 이미지 시안(main_A/B/C.png)은 모두 "디자인이 별로"로 탈락.
+- 이유(우리가 분석한 것): 우리가 이미 출시한 앱들과 결이 다르다. 숫자가 화면 반을 차지할 만큼 거대하고, 알약 탭 + 큰 버튼 3개 나란히 = 템플릿 앱 느낌, 카드·정보가 없어 휑하다.
+- **기준 그림: ref/ours_house_style.png (소음 측정기·증명사진·타임스탬프 실제 화면), ref/ours_mosaic.png (모자이크).** 이 앱들은 사용자가 통과시킨 디자인이다. **이 수준·밀도·완성도에 맞춘다.** 같은 개발자의 앱처럼 보이는 "집안 스타일"을 따르되 화면을 베끼지는 않는다(색·주제는 다르게).
+
+## 집안 스타일 (기준 그림에서 뽑은 규칙, 꼭 지킨다)
+- 머리줄은 작다: 앱 이름 17~18px 굵게 왼쪽, 아이콘 1~2개 오른쪽. 큰 페이지 제목 없음.
+- 정보는 **카드**에 담는다. 카드 왼쪽 위에 작은 이름(13px, 굵게), 오른쪽 위에 작은 상태 표시(예: "● 실시간", "단위 °"). 카드 모서리 14~16, 얇은 테두리.
+- 주인공 숫자는 크지만 절제(48~64px), 단위·부호는 작게 붙인다. 숫자 아래 작은 상태 칩 한 개(예: "보통 대화 수준" 같은 것).
+- 보조 값은 작은 아이콘 + 이름 + 값을 3칸 한 줄로(최소·평균·최대처럼).
+- 실제 정보를 보여 주는 장치를 쓴다: 조각 막대 계기판, 피크 표시 그래프, 눈금. 장식용 원·그라데이션 금지.
+- 주 버튼은 맨 아래 넓은 버튼 **하나만** 두드러진다(높이 48~50). 나머지 동작은 작은 아이콘 버튼·칩.
+- 배너 광고 자리 320x50("광고")는 주 버튼 아래.
+- 글자 크기 단계 5개 이내(11~13 작은 글씨가 많다), 간격 4/8 배수, 촘촘하지만 정돈.
+
+## 이 앱
+- 수평계·각도기. 폰을 눕히면 바닥 수평(두 축), 세우면 모서리 각도(한 축). 액자·선반·책상·세탁기·바닥·경사로.
+- 다른 점: 180° 돌려 두 번 재는 정밀 보정, 값 고정(HOLD), 메모와 함께 측정 기록, ° / % 경사, 수평이면 진동.
+- 색: **밝은 바탕**(따뜻한 회백 #F5F4EF 계열 + 흰 카드 + 먹색 글자) + 강조색 **초록 하나**(수평 상태·주 버튼). 기울어짐은 주황. 경쟁 앱(ref/r*.png: 형광 연두 유리관, 빨간 공, 원색 바탕)과 닮으면 실패.
+
+## 만들 것: 측정 화면(바닥 수평) 2가지 방향
+412x915, 한국어, 상태바·하단 내비 그리지 않음. 한 파일, 외부 의존 없음, 글꼴 "Noto Sans KR", 계기·기포는 SVG(나중에 Flutter로 옮김).
+화면 내용: 머리줄 "수평계" + 기록·설정 아이콘 / 바닥 수평·모서리 각도 전환(작고 단정하게, "자동" 표시) / 기포 판(가로 0.8°, 세로 0.3°로 기포가 오른쪽 위로 조금) / 가로·세로 값과 "오른쪽이 조금 높아요" / 보조 값 3칸(예: 기울기 합 0.9° · 방향 → 69° · 흔들림 안정) / 보정·고정은 작은 버튼, 주 버튼 "이 값 기록하기" / 배너 광고 자리.
+- proto/v1.html: 기포 판 카드 + 값 카드 구조(소음 측정기 측정 화면의 밀도).
+- proto/v2.html: 다른 구조로 같은 밀도·선명함(예: 가로·세로 막대 유리관을 원판 옆·아래에 붙인 실제 공구 배치, 또는 기울기 방향 화살표가 있는 각도 판). 자유롭게.
+
+## 과정
+1. 만들고 캡처: `node /home/tjd618/appbox/level/design/shot.cjs proto/v1.html proto/v1.png` (v2도).
+2. 캡처를 직접 열어 ref/ours_house_style.png 옆에 놓고 "같은 개발자의 앱처럼 완성도·밀도가 맞는가, 템플릿처럼 보이지 않는가, 숫자가 너무 크지 않은가"로 스스로 비판.
+3. 고쳐서 다시 캡처. 최소 2번 반복.
+4. tokens.md(Flutter로 옮길 색·글자 크기·간격·모서리) 작성. 마지막에 한국어 5줄 요약.
+
+-- gen --
+#!/bin/bash
+# 수평계 측정 화면 방향 시안 3개(이미지). 소음 측정기 gen_main.sh와 같은 방식.
+C=$(ls -d ~/.vscode-server/extensions/openai.chatgpt-*-linux-x64 | sort | tail -1)/bin/linux-x86_64/codex
+cd ~/appbox/level/design
+REFS="--image=ref/r2_0.png --image=ref/r3_0.png --image=ref/r4_0.png --image=ref/r1_0.png"
+COMMON='Realistic high-fidelity mobile app UI screenshot mockup, single Android phone screen only, portrait 9:19.5, flat screen image with no phone frame, no hands, no background scene. App: a Korean spirit level / inclinometer app for hanging frames, leveling shelves, desks and washing machines. The attached images are competitor apps to AVOID resembling (no lime-yellow glass vials filling the screen, no red balls, no saturated yellow or blue full-screen backgrounds). Screen content, all labels in Korean: top bar with app title "수평계" and two small icons (records, settings); a two-option switch "바닥 수평" (selected, small badge "자동") and "모서리 각도"; the main element is a large circular bubble level with concentric rings and a crosshair, the bubble slightly off-center toward upper right; two large readings "가로 0.8°" and "세로 0.3°"; a status line "오른쪽이 조금 높아요"; three buttons "보정", "고정", "기록"; a slim 320x50 banner ad placeholder at the bottom labeled "광고". Design rules: looks like a real shipped premium utility made by a careful designer, the measured numbers are the hero, strong typographic hierarchy, crisp and confident (not bland, not empty-gray), no glassmorphism, no emoji, no illustrations, no decorative gradients. Korean text must be crisp and correctly spelled.'
+gen() { [ -f "$1" ] || timeout 900 $C exec --skip-git-repo-check -s workspace-write $REFS -- "\$imagegen $COMMON Style direction: $2 Save the generated image exactly as produced as $1 in the current directory." < /dev/null > "log_$1.txt" 2>&1; ls -la "$1"; }
+gen main_A.png 'A: precision instrument on paper. Warm off-white paper background, white cards, deep ink-black text, one deep green accent for the level state and primary button, engraved-looking fine tick marks and degree scales like a machinist tool, very large tabular numerals.'
+gen main_B.png 'B: dark graphite workshop tool. Charcoal/graphite background, off-white huge numerals, the bubble rendered as a small restrained glass dot with a subtle emerald tint, thin bright tick rings, accent emerald green only for "level" state, orange for tilted, like a premium digital inclinometer.'
+gen main_C.png 'C: bold horizon. Light theme where a tilting horizon line divides the circle (sky white / ground soft green) showing the tilt direction at a glance, giant bold degree number, rounded cards, friendly home-DIY feel for apartment residents, still clean and modern, accent forest green.'
+python3 -c "
+from PIL import Image
+import os
+fs=[f for f in ['main_A.png','main_B.png','main_C.png'] if os.path.exists(f)]
+ims=[Image.open(f).convert('RGB') for f in fs];h=1400
+ims=[i.resize((int(i.width*h/i.height),h)) for i in ims];o=Image.new('RGB',(sum(i.width for i in ims)+40*len(ims),h),'white');x=0
+for i in ims:o.paste(i,(x,0));x+=i.width+40
+o.save('main_compare.png')"
+
+-- existing html head --
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=412,initial-scale=1"><title>수평계 · 바닥 수평</title><style>
+*{box-sizing:border-box}body{margin:0;background:#e8e6df;font-family:"Noto Sans KR",sans-serif;color:#17201b}.app{width:412px;height:915px;margin:auto;background:#f7f5ef;overflow:hidden;padding:0 24px;position:relative}.top{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:24px;font-weight:900;letter-spacing:-1px}.icons{display:flex;gap:10px}.icon{width:40px;height:40px;border:1px solid #d9d8d1;border-radius:12px;background:#fff;display:grid;place-items:center}.icon svg{width:21px;height:21px;stroke:#26312b;fill:none;stroke-width:2}.mode{height:48px;background:#ebeae4;border-radius:14px;padding:4px;display:flex;position:relative}.mode div{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#737a75;gap:6px}.mode .on{background:#fff;color:#17201b;border-radius:10px;box-shadow:0 1px 3px #00000012}.auto{font-size:10px;background:#dcecdf;color:#176b39;border-radius:8px;padding:2px 5px}.dial{width:292px;height:292px;margin:20px auto 12px;position:relative}.dial svg{width:100%;height:100%}.axis{display:flex;justify-content:center;gap:12px}.measure{width:158px;background:#fff;border:1px solid #deddd6;border-radius:16px;padding:12px 14px 10px}.measure small{font-size:12px;color:#707872;font-weight:700}.measure strong{font-size:32px;line-height:38px;display:block;font-variant-numeric:tabular-nums;letter-spacing:-1px}.status{text-align:center;color:#c45b1a;font-size:15px;font-weight:800;margin:10px 0 16px}.actions{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:8px}.btn{height:52px;border:1px solid #d6d8d3;background:#fff;border-radius:14px;font:700 14px "Noto Sans KR";color:#29342e;display:flex;align-items:center;justify-content:center;gap:7px}.btn svg{width:19px;fill:none;stroke:currentColor;stroke-width:2}.hold{background:#17201b;color:white;border-color:#17201b}.toggle{width:27px;height:16px;border:1.5px solid #fff;border-radius:10px;position:relative}.toggle:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;left:3px;top:2.5px}.ad{position:absolute;width:320px;height:50px;bottom:20px;left:46px;border:1px solid #d4d3cc;background:#efeee9;color:#a09f98;display:grid;place-items:center;font-size:11px}
+</style></head><body><main class="app"><header class="top"><div class="brand">수평계</div><div class="icons"><div class="icon" aria-label="기록"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><div class="icon" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-1-.5-1.2.7-2.1-2.1-2.1-2.1.7-1.2-.5-1-2h-3l-1 2-1.2.5-2.1-.7-2.1 2.1.7 2.1-.5 1.2-2 1v3l2 1 .5 1.2-.7 2.1 2.1 2.1 2.1-.7 1.2.5 1 2h3l1-2 1.2-.5 2.1.7 2.1-2.1-.7-2.1.5-1.2z"/></svg></div></div></header><nav class="mode"><div class="on">바닥 수평 <span class="auto">자동</span></div><div>모서리 각도</div></nav>
+<section class="dial"><svg viewBox="0 0 300 300" aria-label="원형 기포 수평계"><defs><radialGradient id="tube"><stop offset="0" stop-color="#e8ef98"/><stop offset="1" stop-color="#cbd86b"/></radialGradient></defs><circle cx="150" cy="150" r="143" fill="#fff" stroke="#202a24" stroke-width="5"/><circle cx="150" cy="150" r="110" fill="#f7f5ef" stroke="#aeb5af" stroke-width="1.5"/><circle cx="150" cy="150" r="72" fill="none" stroke="#c5cac5" stroke-width="1.5"/><circle cx="150" cy="150" r="34" fill="none" stroke="#238449" stroke-width="2"/><path d="M150 7v286M7 150h286" stroke="#9da49f" stroke-width="1"/><path d="M150 130v40M130 150h40" stroke="#238449" stroke-width="2"/><g fill="#667069" font-size="11" font-family="Noto Sans KR"><text x="156" y="43">5°</text><text x="156" y="81">2°</text><text x="156" y="120">1°</text></g><g stroke="#202a24" stroke-width="2"><path d="M150 8v10M150 282v10M8 150h10M282 150h10"/><path d="M48 48l7 7M245 245l7 7M252 48l-7 7M55 245l-7 7"/></g><circle cx="170" cy="137" r="23" fill="url(#tube)" stroke="#748423" stroke-width="3"/><ellipse cx="163" cy="130" rx="7" ry="5" fill="#fff" opacity=".55"/></svg></section>
+<div class="axis"><div class="measure"><small>← 가로 →</small><strong>0.8°</strong></div><div class="measure"><small>↑ 세로 ↓</small><strong>0.3°</strong></div></div><div class="status">오른쪽이 조금 높아요</div><div class="actions"><button class="btn"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5M20 12a8 8 0 01-14 5M18 3v4h-4M6 21v-4h4"/></svg>보정</button><button class="btn hold">고정 <span class="toggle"></span></button><button class="btn"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>기록</button></div><div class="ad">광고</div></main></body></html>
+
+codex
+브리프를 확인했습니다. 기존 탈락안의 핵심 문제(큰 제목·과한 숫자·3개 대형 버튼·정보 부족)를 제거하고, 두 방향 모두 작은 헤더·얇은 카드·실측 정보 장치·하단 단일 CTA 구조로 다시 설계하겠습니다.
+exec
+/bin/bash -lc "sed -n '1,240p' shot.cjs; find proto -maxdepth 1 -type f -print -exec sed -n '1,80p' {} \\;" in /home/tjd618/appbox/level/design
+ succeeded in 0ms:
+// 사용: node shot.cjs <html> <png> [w=412] [h=915]  (이 PC: playwright-core는 scratchpad, 크로미움 1248)
+const { chromium } = require('/tmp/claude-1000/s/148365321004/scratchpad/research/node_modules/playwright-core');
+const path = require('path');
+(async () => {
+  const [, , inp, out, w = 412, h = 915] = process.argv;
+  const b = await chromium.launch({ executablePath: require('os').homedir() + '/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome' });
+  const p = await b.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: 2 });
+  await p.goto('file://' + path.resolve(inp)); await p.waitForTimeout(800);
+  await p.screenshot({ path: out }); await b.close(); console.log('saved', out);
+})();
+proto/log.txt
+Reading additional input from stdin. Close stdin to start the turn.
+OpenAI Codex v0.180.0-alpha.5.1
+--------
+workdir: /home/tjd618/appbox/level/design
+model: gpt-5.6-sol
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2b5f9-a202-72a3-8670-3ccd9eb56684
+--------
+user
+You are a top mobile UI designer. Read brief_proto.md in this folder and follow it exactly. The first two attached images are OUR approved house style to match in quality and density; the last two are competitors to avoid. Final summary in Korean, 5 lines.
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+먼저 `brief_proto.md`와 현재 프로젝트 구조를 확인한 뒤, 승인된 하우스 스타일의 밀도·완성도를 기준으로 바로 구현하겠습니다. 경쟁작의 단순한 계기판/원색 중심 표현은 피하겠습니다.
+exec
+/bin/bash -lc "pwd && rg --files -g 'brief_proto.md' -g 'AGENTS.md' -g '"'!node_modules'"' | sort && printf '\\n-- top files --\\n' && rg --files -g '"'!node_modules'"' | sed -n '1,120p'" in /home/tjd618/appbox/level/design
+ succeeded in 0ms:
+/home/tjd618/appbox/level/design
+/bin/bash: line 1: rg: command not found
+
+-- top files --
+/bin/bash: line 1: rg: command not found
+
+exec
+/bin/bash -lc 'find .. -name AGENTS.md -o -name brief_proto.md; find . -maxdepth 2 -type f | sort | head -120' in /home/tjd618/appbox/level/design
+ succeeded in 0ms:
+../design/brief_proto.md
+./brief_main.md
+./brief_proto.md
+./gen_main.sh
+./log_main_A.png.txt
+./log_main_B.png.txt
+./log_main_C.png.txt
+./main_A.png
+./main_B.png
+./main_C.png
+./main_compare.png
+./proto/log.txt
+./ref/list.txt
+./ref/ours_house_style.png
+./ref/ours_mosaic.png
+./ref/r0_0.png
+./ref/r0_1.png
+./ref/r1_0.png
+./ref/r1_1.png
+./ref/r2_0.png
+./ref/r2_1.png
+./ref/r3_0.png
+./ref/r3_1.png
+./ref/r4_0.png
+./ref/r4_1.png
+./ref/r5_0.png
+./ref/r5_1.png
+./screens/00_all.png
+./screens/01_flat.html
+./screens/01_flat.png
+./screens/02_edge.html
+./screens/02_edge.png
+./screens/03_calibrate.html
+./screens/03_calibrate.png
+./screens/04_records.html
+./screens/04_records.png
+./screens/05_settings.html
+./screens/05_settings.png
+./screens/log.txt
+./shot.cjs
+
+exec
+/bin/bash -lc "sed -n '1,260p' brief_proto.md && printf '\\n-- gen --\\n' && sed -n '1,220p' gen_main.sh && printf '\\n-- existing html head --\\n' && sed -n '1,220p' screens/01_flat.html" in /home/tjd618/appbox/level/design
+ succeeded in 0ms:
+# 수평계 측정 화면 디자인 (다시)
+
+## 사용자 피드백 (가장 중요)
+- 1차 HTML 시안(screens/01~05)과 이미지 시안(main_A/B/C.png)은 모두 "디자인이 별로"로 탈락.
+- 이유(우리가 분석한 것): 우리가 이미 출시한 앱들과 결이 다르다. 숫자가 화면 반을 차지할 만큼 거대하고, 알약 탭 + 큰 버튼 3개 나란히 = 템플릿 앱 느낌, 카드·정보가 없어 휑하다.
+- **기준 그림: ref/ours_house_style.png (소음 측정기·증명사진·타임스탬프 실제 화면), ref/ours_mosaic.png (모자이크).** 이 앱들은 사용자가 통과시킨 디자인이다. **이 수준·밀도·완성도에 맞춘다.** 같은 개발자의 앱처럼 보이는 "집안 스타일"을 따르되 화면을 베끼지는 않는다(색·주제는 다르게).
+
+
+apply patch
+patch: completed
+/home/tjd618/appbox/level/design/proto/v1.html
+/home/tjd618/appbox/level/design/proto/v2.html
+/home/tjd618/appbox/level/design/tokens.md
+diff --git a/level/design/proto/v1.html b/level/design/proto/v1.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..4357b53e587ac2a9c4d2a38823fc4c65dbb3f28f
+--- /dev/null
++++ b/level/design/proto/v1.html
+@@ -0,0 +1,7 @@
++<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=412,initial-scale=1"><title>수평계</title><style>
++*{box-sizing:border-box}body{margin:0;background:#deddd8;font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#202621}.app{width:412px;height:915px;margin:auto;background:#f5f4ef;padding:0 12px;overflow:hidden}.top{height:50px;display:flex;align-items:center;justify-content:space-between}.title{font-size:18px;font-weight:800;letter-spacing:-.4px}.tools{display:flex;gap:4px}.ico{width:36px;height:36px;border:0;background:transparent;display:grid;place-items:center}.ico svg,.mini svg,.primary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.modes{height:42px;background:#e9e8e2;border:1px solid #deddd6;border-radius:13px;padding:3px;display:grid;grid-template-columns:1fr 1fr;margin-bottom:8px}.mode{display:flex;align-items:center;justify-content:center;gap:6px;color:#7b817c;font-size:13px;font-weight:700}.mode.on{background:#fff;border:1px solid #dbdcd6;border-radius:10px;color:#202621;box-shadow:0 1px 2px #1720170a}.auto{font-size:9px;color:#147a4e;background:#e4f2ea;border-radius:7px;padding:2px 5px}.card{background:#fff;border:1px solid #dedfd9;border-radius:15px}.cardhead{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 0;font-size:13px;font-weight:800}.live{font-size:11px;font-weight:600;color:#16835a}.live:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#22a86d;margin-right:5px;vertical-align:1px}.level{height:364px}.dial{width:272px;height:272px;margin:2px auto 0;display:block}.hint{text-align:center;margin-top:-5px}.hint strong{display:block;font-size:14px;color:#b96620}.hint span{font-size:11px;color:#8a8f8b}.reading{margin-top:8px;height:139px}.readgrid{display:grid;grid-template-columns:1fr 1fr;padding:7px 12px 5px}.read{padding:0 10px}.read+ .read{border-left:1px solid #e4e5df}.label{font-size:11px;color:#777e79;font-weight:700}.value{font-size:42px;font-weight:850;letter-spacing:-2px;font-variant-numeric:tabular-nums;line-height:48px}.value small{font-size:17px;letter-spacing:0;margin-left:2px}.orange{color:#b96620}.status{height:32px;margin:0 12px;background:#fff5e9;border:1px solid #f1d7ba;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#a75b1c;font-size:12px;font-weight:800;gap:6px}.metrics{height:72px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px 4px}.metric{padding:0 10px}.metric+ .metric{border-left:1px solid #e4e5df}.metric span{display:block;color:#7a817c;font-size:10px;font-weight:650;margin-bottom:5px}.metric strong{font-size:17px;font-weight:850}.metric small{font-size:10px;color:#777}.metric.stable strong{color:#16835a;font-size:14px}.actions{height:44px;display:flex;align-items:center;justify-content:space-between}.subactions{display:flex}.mini{height:36px;padding:0 10px;border:0;background:transparent;color:#4a514c;font:700 12px inherit;display:flex;align-items:center;gap:5px}.mini svg{width:17px}.primary{height:49px;width:100%;border:0;border-radius:13px;background:#187e50;color:#fff;font:800 15px inherit;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 1px 0 #0d5735}.ad{width:320px;height:50px;margin:8px auto 0;border:1px solid #deddd7;border-radius:5px;background:#efeee9;color:#aaa9a2;display:grid;place-items:center;font-size:10px}
++</style></head><body><main class="app"><header class="top"><div class="title">수평계</div><div class="tools"><button class="ico" aria-label="기록"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></button><button class="ico" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-1-.5-1.3.7-2-2.1-2.1-2 .7-1.3-.5-1-2h-3l-1 2-1.3.5-2-.7-2.1 2.1.7 2-.5 1.3-2 1v3l2 1 .5 1.3-.7 2 2.1 2.1 2-.7 1.3.5 1 2h3l1-2 1.3-.5 2 .7 2.1-2.1-.7-2 .5-1.3z"/></svg></button></div></header><nav class="modes"><div class="mode on">바닥 수평 <span class="auto">자동</span></div><div class="mode">모서리 각도</div></nav>
++<section class="card level"><div class="cardhead"><span>기포 수평</span><span class="live">실시간</span></div><svg class="dial" viewBox="0 0 280 280" aria-label="가로 0.8도 세로 0.3도의 기포 수평계"><defs><filter id="s"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".12"/></filter></defs><circle cx="140" cy="140" r="119" fill="#fafaf7" stroke="#d6d9d3"/><circle cx="140" cy="140" r="91" fill="none" stroke="#e1e3de"/><circle cx="140" cy="140" r="56" fill="#f0f6f2" stroke="#c8ded1"/><circle cx="140" cy="140" r="25" fill="none" stroke="#299269" stroke-width="2"/><path d="M140 21v238M21 140h238" stroke="#c8ccc7"/><path d="M140 115v50M115 140h50" stroke="#729281"/><g stroke="#9ea59f"><path d="M140 15v12M140 253v12M15 140h12M253 140h12" stroke-width="2"/><path d="M56 56l7 7M217 217l7 7M224 56l-7 7M63 217l-7 7"/></g><g fill="#89908b" font-size="9" font-family="sans-serif"><text x="146" y="45">2°</text><text x="146" y="79">1°</text><text x="146" y="113">0.5°</text></g><path d="M140 140L181 124" stroke="#b96620" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="181" cy="124" r="18" fill="#fff" stroke="#b96620" stroke-width="3" filter="url(#s)"/><circle cx="176" cy="119" r="5" fill="#f8dfc5"/><circle cx="140" cy="140" r="3" fill="#16835a"/></svg><div class="hint"><strong>오른쪽이 조금 높아요</strong><span>왼쪽을 약 4 mm 올려 맞춰보세요</span></div></section>
++<section class="card reading"><div class="readgrid"><div class="read"><div class="label">가로 · 좌우</div><div class="value orange">0.8<small>°</small></div></div><div class="read"><div class="label">세로 · 앞뒤</div><div class="value">0.3<small>°</small></div></div></div><div class="status">△ 수평까지 0.9° 남았어요</div></section>
++<section class="card metrics"><div class="metric"><span>기울기 합</span><strong>0.9<small>°</small></strong></div><div class="metric"><span>높은 방향</span><strong>→ 69<small>°</small></strong></div><div class="metric stable"><span>흔들림</span><strong>● 안정</strong></div></section>
++<div class="actions"><div class="subactions"><button class="mini"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5M18 3v4h-4M20 12a8 8 0 01-14 5M6 21v-4h4"/></svg>정밀 보정</button><button class="mini"><svg viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 016 0v3"/></svg>값 고정</button></div><span class="live">진동 켜짐</span></div><button class="primary"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-3-6 3z"/></svg>이 값 기록하기</button><div class="ad">광고</div></main></body></html>
+diff --git a/level/design/proto/v2.html b/level/design/proto/v2.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..24e4ceb522d80173ec5f99481cf529e76ef3732a
+--- /dev/null
++++ b/level/design/proto/v2.html
+@@ -0,0 +1,6 @@
++<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=412,initial-scale=1"><title>수평계 · 공구형</title><style>
++*{box-sizing:border-box}body{margin:0;background:#dddcd7;font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#202621}.app{width:412px;height:915px;margin:auto;background:#f5f4ef;padding:0 12px;overflow:hidden}.top{height:50px;display:flex;align-items:center;justify-content:space-between}.title{font-size:18px;font-weight:800}.tools{display:flex;gap:4px}.ico{width:36px;height:36px;border:0;background:none;display:grid;place-items:center}.ico svg,.mini svg,.primary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.modes{height:42px;border-bottom:1px solid #dbdcd6;display:grid;grid-template-columns:1fr 1fr;margin-bottom:8px}.mode{display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;color:#808580;font-weight:700;position:relative}.mode.on{color:#202621}.mode.on:after{content:"";position:absolute;bottom:-1px;width:74px;height:3px;border-radius:3px;background:#177e50}.auto{font-size:9px;color:#177e50;background:#e2f0e8;padding:2px 5px;border-radius:7px}.card{background:#fff;border:1px solid #dedfd9;border-radius:15px}.cardhead{display:flex;justify-content:space-between;padding:12px 12px 0;font-size:13px;font-weight:800}.unit{font-size:10px;color:#8a8f8b;font-weight:500}.toolcard{height:353px}.toolboard{position:relative;height:285px;margin:6px 12px 0;background:#f8f8f5;border:1px solid #e5e6e1;border-radius:12px}.round{position:absolute;left:63px;top:19px;width:218px;height:218px}.vial-h{position:absolute;left:77px;bottom:14px;width:190px;height:33px}.vial-v{position:absolute;right:13px;top:62px;width:33px;height:150px}.caption{position:absolute;left:14px;bottom:18px;color:#7e847f;font-size:10px}.reading{height:142px;margin-top:8px;padding-top:10px}.values{display:grid;grid-template-columns:1fr 1fr}.read{padding:0 16px}.read+.read{border-left:1px solid #e5e6e1}.label{font-size:11px;color:#7a817c;font-weight:700}.value{font-size:40px;font-weight:850;line-height:47px;letter-spacing:-1.5px}.value small{font-size:16px;letter-spacing:0}.value.orange{color:#b86621}.message{height:34px;margin:5px 12px 0;border-top:1px solid #ecece7;display:flex;align-items:end;justify-content:space-between;font-size:12px;font-weight:800;color:#a95d1d}.message span:last-child{font-size:10px;font-weight:600;color:#848a85}.metrics{height:75px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr 1fr;padding:11px 4px}.metric{padding:0 10px}.metric+.metric{border-left:1px solid #e5e6e1}.metric span{display:block;font-size:10px;color:#7a817c;margin-bottom:6px}.metric strong{font-size:17px}.metric small{font-size:10px}.ok{color:#177e50;font-size:14px!important}.actions{height:47px;display:flex;justify-content:space-between;align-items:center}.sub{display:flex}.mini{height:36px;border:0;background:none;padding:0 10px;font:700 12px inherit;display:flex;align-items:center;gap:6px;color:#49514c}.mini svg{width:17px}.notice{font-size:10px;color:#177e50;font-weight:700}.primary{height:49px;width:100%;border:0;border-radius:13px;background:#177e50;color:#fff;font:800 15px inherit;display:flex;justify-content:center;align-items:center;gap:8px}.ad{width:320px;height:50px;margin:8px auto;border:1px solid #deddd7;border-radius:5px;background:#efeee9;color:#aaa9a2;display:grid;place-items:center;font-size:10px}
++</style></head><body><main class="app"><header class="top"><div class="title">수평계</div><div class="tools"><button class="ico" aria-label="기록"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></button><button class="ico" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-1-.5-1.3.7-2-2.1-2.1-2 .7-1.3-.5-1-2h-3l-1 2-1.3.5-2-.7-2.1 2.1.7 2-.5 1.3-2 1v3l2 1 .5 1.3-.7 2 2.1 2.1 2-.7 1.3.5 1 2h3l1-2 1.3-.5 2 .7 2.1-2.1-.7-2 .5-1.3z"/></svg></button></div></header><nav class="modes"><div class="mode on">바닥 수평 <span class="auto">자동</span></div><div class="mode">모서리 각도</div></nav>
++<section class="card toolcard"><div class="cardhead"><span>정밀 수평 판</span><span class="unit">측정 범위 ±5°</span></div><div class="toolboard"><svg class="round" viewBox="0 0 220 220"><circle cx="110" cy="110" r="104" fill="#fff" stroke="#cfd3ce"/><circle cx="110" cy="110" r="74" fill="none" stroke="#dfe2dd"/><circle cx="110" cy="110" r="44" fill="#edf5f0" stroke="#c3dacd"/><circle cx="110" cy="110" r="20" fill="none" stroke="#21875b" stroke-width="2"/><path d="M110 6v208M6 110h208" stroke="#bdc3be"/><g stroke="#8e9690"><path d="M110 6v10M110 204v10M6 110h10M204 110h10" stroke-width="2"/><path d="M36 36l8 8M176 176l8 8M184 36l-8 8M44 176l-8 8"/></g><path d="M110 110l35-13" stroke="#b86621" stroke-dasharray="3 3"/><circle cx="145" cy="97" r="16" fill="#fff" stroke="#b86621" stroke-width="3"/><circle cx="140" cy="92" r="4" fill="#f2d2b3"/><circle cx="110" cy="110" r="3" fill="#177e50"/></svg><svg class="vial-h" viewBox="0 0 190 33"><rect x="1" y="1" width="188" height="31" rx="15" fill="#fff" stroke="#cdd1cc"/><path d="M72 3v27M118 3v27" stroke="#b7bdb8"/><line x1="95" y1="4" x2="95" y2="29" stroke="#d5d8d4"/><circle cx="108" cy="16.5" r="11" fill="#fff" stroke="#b86621" stroke-width="2"/></svg><svg class="vial-v" viewBox="0 0 33 150"><rect x="1" y="1" width="31" height="148" rx="15" fill="#fff" stroke="#cdd1cc"/><path d="M3 56h27M3 94h27" stroke="#b7bdb8"/><line x1="4" y1="75" x2="29" y2="75" stroke="#d5d8d4"/><circle cx="16.5" cy="67" r="10" fill="#fff" stroke="#b86621" stroke-width="2"/></svg><span class="caption">높은 방향 69°</span></div></section>
++<section class="card reading"><div class="values"><div class="read"><div class="label">가로 · 좌우</div><div class="value orange">0.8<small>°</small></div></div><div class="read"><div class="label">세로 · 앞뒤</div><div class="value">0.3<small>°</small></div></div></div><div class="message"><span>오른쪽이 조금 높아요</span><span>수평까지 0.9°</span></div></section><section class="card metrics"><div class="metric"><span>기울기 합</span><strong>0.9<small>°</small></strong></div><div class="metric"><span>높은 방향</span><strong>→ 69<small>°</small></strong></div><div class="metric"><span>흔들림</span><strong class="ok">● 안정</strong></div></section>
++<div class="actions"><div class="sub"><button class="mini"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5M18 3v4h-4M20 12a8 8 0 01-14 5M6 21v-4h4"/></svg>정밀 보정</button><button class="mini"><svg viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 016 0v3"/></svg>값 고정</button></div><span class="notice">● 진동 켜짐</span></div><button class="primary"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-3-6 3z"/></svg>이 값 기록하기</button><div class="ad">광고</div></main></body></html>
+diff --git a/level/design/tokens.md b/level/design/tokens.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..6905c44763517dfcfbaa932453039648d7950dbc
+--- /dev/null
++++ b/level/design/tokens.md
+@@ -0,0 +1,31 @@
++# 수평계 UI 토큰
++
++## 색상
++- `surface/base` #F5F4EF · 따뜻한 회백 배경
++- `surface/card` #FFFFFF · 정보 카드
++- `text/primary` #202621 · 주 텍스트
++- `text/secondary` #7A817C · 보조 정보
++- `border/default` #DEDFD9 · 카드와 구획선
++- `accent/level` #177E50 · 수평 상태, 자동, 주 버튼
++- `accent/tilt` #B86621 · 기울어짐과 보정 안내
++- `accent/tilt-soft` #FFF5E9 · 기울어짐 상태 배경
++
++## 글자
++- 기본 글꼴: Noto Sans KR, sans-serif
++- 화면 이름 18px / 800
++- 카드 이름·모드 13px / 700–800
++- 측정값 40–42px / 850, tabular nums
++- 보조 값 17px / 850
++- 본문·버튼 12–15px / 700–800
++- 레이블·상태 9–11px / 500–700
++
++## 간격과 크기
++- 화면 좌우 여백 12px
++- 기본 간격 4px, 주요 간격 8px, 카드 내부 12px
++- 헤더 50px, 모드 전환 42px, 주 버튼 49px
++- 배너 광고 320×50px
++
++## 모서리와 선
++- 카드 15px, 내부 판 12px, 주 버튼 13px, 상태 영역 9px
++- 기본 테두리 1px, 선택·기포 강조 2–3px
++- 그림자는 선택 상태와 기포 위치 표현에만 매우 약하게 사용
+
+exec
+/bin/bash -lc 'node shot.cjs proto/v1.html proto/v1.png' in /home/tjd618/appbox/level/design
+exec
+/bin/bash -lc 'node shot.cjs proto/v2.html proto/v2.png' in /home/tjd618/appbox/level/design
+ exited 1 in 262ms:
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /home/tjd618/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-dQyxn4 --remote-debugging-pipe --no-startup-window
+<launched> pid=14
+[pid=14][err] [14:14:1227/143134.977241:ERROR:third_party/crashpad/crashpad/util/linux/socket.cc:45] setsockopt: Operation not permitted (1)
+Call log:
+[2m  - <launching> /home/tjd618/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-dQyxn4 --remote-debugging-pipe --no-startup-window[22m
+[2m  - <launched> pid=14[22m
+[2m  - [pid=14][err] [14:14:1227/143134.977241:ERROR:third_party/crashpad/crashpad/util/linux/socket.cc:45] setsockopt: Operation not permitted (1)[22m
+[2m  - [pid=14] <gracefully close start>[22m
+[2m  - [pid=14] <kill>[22m
+[2m  - [pid=14] <will force kill>[22m
+[2m  - [pid=14] <process did exit: exitCode=null, signal=SIGTRAP>[22m
+[2m  - [pid=14] starting temporary directories cleanup[22m
+[2m  - [pid=14] finished temporary directories cleanup[22m
+[2m  - [pid=14] <gracefully close end>[22m
+
+    at /home/tjd618/appbox/level/design/shot.cjs:6:28
+    at Object.<anonymous> (/home/tjd618/appbox/level/design/shot.cjs:10:3) {
+  log: [
+    '  - <launching> /home/tjd618/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-dQyxn4 --remote-debugging-pipe --no-startup-window',
+    '  - <launched> pid=14',
+    '  - [pid=14][err] [14:14:1227/143134.977241:ERROR:third_party/crashpad/crashpad/util/linux/socket.cc:45] setsockopt: Operation not permitted (1)',
+    '  - [pid=14] <gracefully close start>',
+    '  - [pid=14] <kill>',
+    '  - [pid=14] <will force kill>',
+    '  - [pid=14] <process did exit: exitCode=null, signal=SIGTRAP>',
+    '  - [pid=14] starting temporary directories cleanup',
+    '  - [pid=14] finished temporary directories cleanup',
+    '  - [pid=14] <gracefully close end>'
+  ]
+}
+
+Node.js v24.24.0
+
+ exited 1 in 267ms:
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /home/tjd618/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-Xrld3e --remote-debugging-pipe --no-startup-window
+<launched> pid=14
+[pid=14][err] [14:14:1227/143134.981206:ERROR:third_party/crashpad/crashpad/util/linux/socket.cc:45] setsockopt: Operation not permitted (1)
+Call log:
+[2m  - <launching> /home/tjd618/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-Xrld3e --remote-debugging-pipe --no-startup-window[22m
+[2m  - <launched> pid=14[22m
+[2m  - [pid=14][err] [14:14:1227/143134.981206:ERROR:third_party/crashpad/crashpad/util/linux/socket.cc:45] setsockopt: Operation not permitted (1)[22m
+[2m  - [pid=14] <gracefully close start>[22m
+[2m  - [pid=14] <kill>[22m
+[2m  - [pid=14] <will force kill>[22m
+[2m  - [pid=14] <process did exit: exitCode=null, signal=SIGTRAP>[22m
+[2m  - [pid=14] starting temporary directories cleanup[22m
+[2m  - [pid=14] finished temporary directories cleanup[22m
+[2m  - [pid=14] <gracefully close end>[22m
+
+    at /home/tjd618/appbox/level/design/shot.cjs:6:28
+    at Object.<anonymous> (/home/tjd618/appbox/level/design/shot.cjs:10:3) {
+  log: [
+    '  - <launching> /home/tjd618/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-Xrld3e --remote-debugging-pipe --no-startup-window',
+    '  - <launched> pid=14',
+    '  - [pid=14][err] [14:14:1227/143134.981206:ERROR:third_party/crashpad/crashpad/util/linux/socket.cc:45] setsockopt: Operation not permitted (1)',
+    '  - [pid=14] <gracefully close start>',
+    '  - [pid=14] <kill>',
+    '  - [pid=14] <will force kill>',
+    '  - [pid=14] <process did exit: exitCode=null, signal=SIGTRAP>',
+    '  - [pid=14] starting temporary directories cleanup',
+    '  - [pid=14] finished temporary directories cleanup',
+    '  - [pid=14] <gracefully close end>'
+  ]
+}
+
+Node.js v24.24.0
+
+exec
+/bin/bash -lc 'node shot.cjs proto/v1.html proto/v1.png' in /home/tjd618/appbox/level/design
+ succeeded in 1304ms:
+saved proto/v1.png
+
+exec
+/bin/bash -lc 'node shot.cjs proto/v2.html proto/v2.png' in /home/tjd618/appbox/level/design
+ succeeded in 1298ms:
+saved proto/v2.png
+
+codex
+1차 캡처가 완료됐습니다. 이제 실제 412×915 결과를 기준 이미지와 나란히 보며 카드 밀도, 숫자 비중, 하단 CTA/광고의 안정성을 점검하고 2차 수정에 들어갑니다.
+codex
+1차 검수 결과, v1은 정보 위계가 안정적이지만 원판 카드가 조금 과대하고, v2는 실제 공구 배치가 차별점은 있으나 상단 유틸리티 영역과 카드 헤더의 정렬이 약해 보입니다. 두 안 모두 측정 장치를 조금 더 압축하고 헤더/상태 정보를 또렷하게 다듬어 2차 캡처하겠습니다.
+2026-12-27T05:32:14.173523Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/tjd618/appbox/level/design/proto/v1.html:
+.level{height:364px}.dial{width:272px;height:272px;margin:2px auto 0;display:block}.hint{text-align:center;margin-top:-5px}
+exec
+/bin/bash -lc "grep -o '.level{["'^}]*}'"\\|.dial{["'^}]*}'"\\|.reading{["'^}]*}'"\\|.tools{["'^}]*}'"\\|.cardhead{["'^}]*}'"\\|.toolcard{["'^}]*}'"\\|.toolboard{["'^}]*}'"\\|.round{["'^}]*}'"\\|.vial-h{["'^}]*}'"' proto/v1.html proto/v2.html" in /home/tjd618/appbox/level/design
+ succeeded in 0ms:
+proto/v1.html:.tools{display:flex;gap:4px}
+proto/v1.html:.cardhead{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 0;font-size:13px;font-weight:800}
+proto/v1.html:.level{height:364px}
+proto/v1.html:.dial{width:272px;height:272px;margin:2px auto 0;display:block}
+proto/v1.html:.reading{margin-top:8px;height:139px}
+proto/v2.html:.tools{display:flex;gap:4px}
+proto/v2.html:.cardhead{display:flex;justify-content:space-between;padding:12px 12px 0;font-size:13px;font-weight:800}
+proto/v2.html:.toolcard{height:353px}
+proto/v2.html:.toolboard{position:relative;height:285px;margin:6px 12px 0;background:#f8f8f5;border:1px solid #e5e6e1;border-radius:12px}
+proto/v2.html:.round{position:absolute;left:63px;top:19px;width:218px;height:218px}
+proto/v2.html:.vial-h{position:absolute;left:77px;bottom:14px;width:190px;height:33px}
+proto/v2.html:.reading{height:142px;margin-top:8px;padding-top:10px}
+
+2026-12-27T05:32:26.847205Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/tjd618/appbox/level/design/proto/v1.html:
+</style></head><body>
+2026-12-27T05:32:35.075375Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/tjd618/appbox/level/design/proto/v1.html:
+</style></head><body><main class="app">
+exec
+/bin/bash -lc "grep -n '</style>' proto/v1.html proto/v2.html" in /home/tjd618/appbox/level/design
+ succeeded in 0ms:
+proto/v1.html:3:</style></head><body><main class="app"><header class="top"><div class="title">수평계</div><div class="tools"><button class="ico" aria-label="기록"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></button><button class="ico" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-1-.5-1.3.7-2-2.1-2.1-2 .7-1.3-.5-1-2h-3l-1 2-1.3.5-2-.7-2.1 2.1.7 2-.5 1.3-2 1v3l2 1 .5 1.3-.7 2 2.1 2.1 2-.7 1.3.5 1 2h3l1-2 1.3-.5 2 .7 2.1-2.1-.7-2 .5-1.3z"/></svg></button></div></header><nav class="modes"><div class="mode on">바닥 수평 <span class="auto">자동</span></div><div class="mode">모서리 각도</div></nav>
+proto/v2.html:3:</style></head><body><main class="app"><header class="top"><div class="title">수평계</div><div class="tools"><button class="ico" aria-label="기록"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></button><button class="ico" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-1-.5-1.3.7-2-2.1-2.1-2 .7-1.3-.5-1-2h-3l-1 2-1.3.5-2-.7-2.1 2.1.7 2-.5 1.3-2 1v3l2 1 .5 1.3-.7 2 2.1 2.1 2-.7 1.3.5 1 2h3l1-2 1.3-.5 2 .7 2.1-2.1-.7-2 .5-1.3z"/></svg></button></div></header><nav class="modes"><div class="mode on">바닥 수평 <span class="auto">자동</span></div><div class="mode">모서리 각도</div></nav>
+
+2026-12-27T05:32:45.048968Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/tjd618/appbox/level/design/proto/v1.html:
+</style></head><body><main class="app"><header
+exec
+/bin/bash -lc 'tail -3 proto/v1.html; tail -3 proto/v2.html' in /home/tjd618/appbox/level/design
+ succeeded in 0ms:
+<section class="card reading"><div class="readgrid"><div class="read"><div class="label">가로 · 좌우</div><div class="value orange">0.8<small>°</small></div></div><div class="read"><div class="label">세로 · 앞뒤</div><div class="value">0.3<small>°</small></div></div></div><div class="status">△ 수평까지 0.9° 남았어요</div></section>
+<section class="card metrics"><div class="metric"><span>기울기 합</span><strong>0.9<small>°</small></strong></div><div class="metric"><span>높은 방향</span><strong>→ 69<small>°</small></strong></div><div class="metric stable"><span>흔들림</span><strong>● 안정</strong></div></section>
+<div class="actions"><div class="subactions"><button class="mini"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5M18 3v4h-4M20 12a8 8 0 01-14 5M6 21v-4h4"/></svg>정밀 보정</button><button class="mini"><svg viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 016 0v3"/></svg>값 고정</button></div><span class="live">진동 켜짐</span></div><button class="primary"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-3-6 3z"/></svg>이 값 기록하기</button><div class="ad">광고</div></main></body></html>
+<section class="card toolcard"><div class="cardhead"><span>정밀 수평 판</span><span class="unit">측정 범위 ±5°</span></div><div class="toolboard"><svg class="round" viewBox="0 0 220 220"><circle cx="110" cy="110" r="104" fill="#fff" stroke="#cfd3ce"/><circle cx="110" cy="110" r="74" fill="none" stroke="#dfe2dd"/><circle cx="110" cy="110" r="44" fill="#edf5f0" stroke="#c3dacd"/><circle cx="110" cy="110" r="20" fill="none" stroke="#21875b" stroke-width="2"/><path d="M110 6v208M6 110h208" stroke="#bdc3be"/><g stroke="#8e9690"><path d="M110 6v10M110 204v10M6 110h10M204 110h10" stroke-width="2"/><path d="M36 36l8 8M176 176l8 8M184 36l-8 8M44 176l-8 8"/></g><path d="M110 110l35-13" stroke="#b86621" stroke-dasharray="3 3"/><circle cx="145" cy="97" r="16" fill="#fff" stroke="#b86621" stroke-width="3"/><circle cx="140" cy="92" r="4" fill="#f2d2b3"/><circle cx="110" cy="110" r="3" fill="#177e50"/></svg><svg class="vial-h" viewBox="0 0 190 33"><rect x="1" y="1" width="188" height="31" rx="15" fill="#fff" stroke="#cdd1cc"/><path d="M72 3v27M118 3v27" stroke="#b7bdb8"/><line x1="95" y1="4" x2="95" y2="29" stroke="#d5d8d4"/><circle cx="108" cy="16.5" r="11" fill="#fff" stroke="#b86621" stroke-width="2"/></svg><svg class="vial-v" viewBox="0 0 33 150"><rect x="1" y="1" width="31" height="148" rx="15" fill="#fff" stroke="#cdd1cc"/><path d="M3 56h27M3 94h27" stroke="#b7bdb8"/><line x1="4" y1="75" x2="29" y2="75" stroke="#d5d8d4"/><circle cx="16.5" cy="67" r="10" fill="#fff" stroke="#b86621" stroke-width="2"/></svg><span class="caption">높은 방향 69°</span></div></section>
+<section class="card reading"><div class="values"><div class="read"><div class="label">가로 · 좌우</div><div class="value orange">0.8<small>°</small></div></div><div class="read"><div class="label">세로 · 앞뒤</div><div class="value">0.3<small>°</small></div></div></div><div class="message"><span>오른쪽이 조금 높아요</span><span>수평까지 0.9°</span></div></section><section class="card metrics"><div class="metric"><span>기울기 합</span><strong>0.9<small>°</small></strong></div><div class="metric"><span>높은 방향</span><strong>→ 69<small>°</small></strong></div><div class="metric"><span>흔들림</span><strong class="ok">● 안정</strong></div></section>
+<div class="actions"><div class="sub"><button class="mini"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5M18 3v4h-4M20 12a8 8 0 01-14 5M6 21v-4h4"/></svg>정밀 보정</button><button class="mini"><svg viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 016 0v3"/></svg>값 고정</button></div><span class="notice">● 진동 켜짐</span></div><button class="primary"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-3-6 3z"/></svg>이 값 기록하기</button><div class="ad">광고</div></main></body></html>
+
+exec
+/bin/bash -lc 'command -v tidy || command -v prettier || command -v xmllint || true' in /home/tjd618/appbox/level/design
+ succeeded in 0ms:
+exec
+/bin/bash -lc "perl -0pi -e 's/}/}\\n/g' proto/v1.html proto/v2.html" in /home/tjd618/appbox/level/design
+ succeeded in 0ms:
+apply patch
+patch: completed
+/home/tjd618/appbox/level/design/proto/v1.html
+/home/tjd618/appbox/level/design/proto/v2.html
+diff --git a/level/design/proto/v1.html b/level/design/proto/v1.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..fb2fd66bceb1f1e8ee06d351744af857bf4ab1f3
+--- /dev/null
++++ b/level/design/proto/v1.html
+@@ -0,0 +1,50 @@
++<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=412,initial-scale=1"><title>수평계</title><style>
++*{box-sizing:border-box}
++body{margin:0;background:#deddd8;font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#202621}
++.app{width:412px;height:915px;margin:auto;background:#f5f4ef;padding:0 12px;overflow:hidden}
++.top{height:50px;display:flex;align-items:center;justify-content:space-between}
++.title{font-size:18px;font-weight:800;letter-spacing:-.4px}
++.tools{display:flex;gap:4px}
++.ico{width:36px;height:36px;border:0;background:transparent;display:grid;place-items:center}
++.ico svg,.mini svg,.primary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
++.modes{height:42px;background:#e9e8e2;border:1px solid #deddd6;border-radius:13px;padding:3px;display:grid;grid-template-columns:1fr 1fr;margin-bottom:8px}
++.mode{display:flex;align-items:center;justify-content:center;gap:6px;color:#7b817c;font-size:13px;font-weight:700}
++.mode.on{background:#fff;border:1px solid #dbdcd6;border-radius:10px;color:#202621;box-shadow:0 1px 2px #1720170a}
++.auto{font-size:9px;color:#147a4e;background:#e4f2ea;border-radius:7px;padding:2px 5px}
++.card{background:#fff;border:1px solid #dedfd9;border-radius:15px}
++.cardhead{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 0;font-size:13px;font-weight:800}
++.live{font-size:11px;font-weight:600;color:#16835a}
++.live:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#22a86d;margin-right:5px;vertical-align:1px}
++.level{height:352px}
++.dial{width:258px;height:258px;margin:2px auto 0;display:block}
++.hint{text-align:center;margin-top:-1px}
++.hint strong{display:block;font-size:14px;color:#b96620}
++.hint span{font-size:11px;color:#8a8f8b}
++.reading{margin-top:8px;height:143px}
++.readgrid{display:grid;grid-template-columns:1fr 1fr;padding:7px 12px 5px}
++.read{padding:0 10px}
++.read+ .read{border-left:1px solid #e4e5df}
++.label{font-size:11px;color:#777e79;font-weight:700}
++.value{font-size:42px;font-weight:850;letter-spacing:-2px;font-variant-numeric:tabular-nums;line-height:48px}
++.value small{font-size:17px;letter-spacing:0;margin-left:2px}
++.orange{color:#b96620}
++.status{height:32px;margin:0 12px;background:#fff5e9;border:1px solid #f1d7ba;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#a75b1c;font-size:12px;font-weight:800;gap:6px}
++.metrics{height:72px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px 4px}
++.metric{padding:0 10px}
++.metric+ .metric{border-left:1px solid #e4e5df}
++.metric span{display:block;color:#7a817c;font-size:10px;font-weight:650;margin-bottom:5px}
++.metric strong{font-size:17px;font-weight:850}
++.metric small{font-size:10px;color:#777}
++.metric.stable strong{color:#16835a;font-size:14px}
++.actions{height:44px;display:flex;align-items:center;justify-content:space-between}
++.subactions{display:flex}
++.mini{height:36px;padding:0 10px;border:0;background:transparent;color:#4a514c;font:700 12px inherit;display:flex;align-items:center;gap:5px}
++.mini svg{width:17px}
++.primary{height:49px;width:100%;border:0;border-radius:13px;background:#187e50;color:#fff;font:800 15px inherit;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 1px 0 #0d5735}
++.ad{width:320px;height:50px;margin:8px auto 0;border:1px solid #deddd7;border-radius:5px;background:#efeee9;color:#aaa9a2;display:grid;place-items:center;font-size:10px}
++
++</style></head><body><main class="app"><header class="top"><div class="title">수평계</div><div class="tools"><button class="ico" aria-label="기록"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></button><button class="ico" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-1-.5-1.3.7-2-2.1-2.1-2 .7-1.3-.5-1-2h-3l-1 2-1.3.5-2-.7-2.1 2.1.7 2-.5 1.3-2 1v3l2 1 .5 1.3-.7 2 2.1 2.1 2-.7 1.3.5 1 2h3l1-2 1.3-.5 2 .7 2.1-2.1-.7-2 .5-1.3z"/></svg></button></div></header><nav class="modes"><div class="mode on">바닥 수평 <span class="auto">자동</span></div><div class="mode">모서리 각도</div></nav>
++<section class="card level"><div class="cardhead"><span>기포 수평</span><span class="live">실시간</span></div><svg class="dial" viewBox="0 0 280 280" aria-label="가로 0.8도 세로 0.3도의 기포 수평계"><defs><filter id="s"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".12"/></filter></defs><circle cx="140" cy="140" r="119" fill="#fafaf7" stroke="#d6d9d3"/><circle cx="140" cy="140" r="91" fill="none" stroke="#e1e3de"/><circle cx="140" cy="140" r="56" fill="#f0f6f2" stroke="#c8ded1"/><circle cx="140" cy="140" r="25" fill="none" stroke="#299269" stroke-width="2"/><path d="M140 21v238M21 140h238" stroke="#c8ccc7"/><path d="M140 115v50M115 140h50" stroke="#729281"/><g stroke="#9ea59f"><path d="M140 15v12M140 253v12M15 140h12M253 140h12" stroke-width="2"/><path d="M56 56l7 7M217 217l7 7M224 56l-7 7M63 217l-7 7"/></g><g fill="#89908b" font-size="9" font-family="sans-serif"><text x="146" y="45">2°</text><text x="146" y="79">1°</text><text x="146" y="113">0.5°</text></g><path d="M140 140L181 124" stroke="#b96620" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="181" cy="124" r="18" fill="#fff" stroke="#b96620" stroke-width="3" filter="url(#s)"/><circle cx="176" cy="119" r="5" fill="#f8dfc5"/><circle cx="140" cy="140" r="3" fill="#16835a"/></svg><div class="hint"><strong>오른쪽이 조금 높아요</strong><span>왼쪽을 약 4 mm 올려 맞춰보세요</span></div></section>
++<section class="card reading"><div class="readgrid"><div class="read"><div class="label">가로 · 좌우</div><div class="value orange">0.8<small>°</small></div></div><div class="read"><div class="label">세로 · 앞뒤</div><div class="value">0.3<small>°</small></div></div></div><div class="status">△ 수평까지 0.9° 남았어요</div></section>
++<section class="card metrics"><div class="metric"><span>기울기 합</span><strong>0.9<small>°</small></strong></div><div class="metric"><span>높은 방향</span><strong>→ 69<small>°</small></strong></div><div class="metric stable"><span>흔들림</span><strong>● 안정</strong></div></section>
++<div class="actions"><div class="subactions"><button class="mini"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5M18 3v4h-4M20 12a8 8 0 01-14 5M6 21v-4h4"/></svg>정밀 보정</button><button class="mini"><svg viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 016 0v3"/></svg>값 고정</button></div><span class="live">진동 켜짐</span></div><button class="primary"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-3-6 3z"/></svg>이 값 기록하기</button><div class="ad">광고</div></main></body></html>
+diff --git a/level/design/proto/v2.html b/level/design/proto/v2.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..0cabf12652a494ce3b4c652eb8b376330fbf5854
+--- /dev/null
++++ b/level/design/proto/v2.html
+@@ -0,0 +1,52 @@
++<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=412,initial-scale=1"><title>수평계 · 공구형</title><style>
++*{box-sizing:border-box}
++body{margin:0;background:#dddcd7;font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#202621}
++.app{width:412px;height:915px;margin:auto;background:#f5f4ef;padding:0 12px;overflow:hidden}
++.top{height:50px;display:flex;align-items:center;justify-content:space-between}
++.title{font-size:18px;font-weight:800}
++.tools{display:flex;gap:4px;flex:0 0 76px;justify-content:flex-end}
++.ico{width:36px;height:36px;border:0;background:none;display:grid;place-items:center}
++.ico svg,.mini svg,.primary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
++.modes{height:42px;border-bottom:1px solid #dbdcd6;display:grid;grid-template-columns:1fr 1fr;margin-bottom:8px}
++.mode{display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;color:#808580;font-weight:700;position:relative}
++.mode.on{color:#202621}
++.mode.on:after{content:"";position:absolute;bottom:-1px;width:74px;height:3px;border-radius:3px;background:#177e50}
++.auto{font-size:9px;color:#177e50;background:#e2f0e8;padding:2px 5px;border-radius:7px}
++.card{background:#fff;border:1px solid #dedfd9;border-radius:15px}
++.cardhead{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 12px 0;font-size:13px;font-weight:800}
++.unit{font-size:10px;color:#8a8f8b;font-weight:500}
++.toolcard{height:345px}
++.toolboard{position:relative;height:277px;margin:6px 12px 0;background:#f8f8f5;border:1px solid #e5e6e1;border-radius:12px}
++.round{position:absolute;left:67px;top:15px;width:210px;height:210px}
++.vial-h{position:absolute;left:77px;bottom:12px;width:190px;height:33px}
++.vial-v{position:absolute;right:13px;top:62px;width:33px;height:150px}
++.caption{position:absolute;left:14px;bottom:18px;color:#7e847f;font-size:10px}
++.reading{height:146px;margin-top:8px;padding-top:10px}
++.values{display:grid;grid-template-columns:1fr 1fr}
++.read{padding:0 16px}
++.read+.read{border-left:1px solid #e5e6e1}
++.label{font-size:11px;color:#7a817c;font-weight:700}
++.value{font-size:40px;font-weight:850;line-height:47px;letter-spacing:-1.5px}
++.value small{font-size:16px;letter-spacing:0}
++.value.orange{color:#b86621}
++.message{height:34px;margin:5px 12px 0;border-top:1px solid #ecece7;display:flex;align-items:end;justify-content:space-between;font-size:12px;font-weight:800;color:#a95d1d}
++.message span:last-child{font-size:10px;font-weight:600;color:#848a85}
++.metrics{height:75px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr 1fr;padding:11px 4px}
++.metric{padding:0 10px}
++.metric+.metric{border-left:1px solid #e5e6e1}
++.metric span{display:block;font-size:10px;color:#7a817c;margin-bottom:6px}
++.metric strong{font-size:17px}
++.metric small{font-size:10px}
++.ok{color:#177e50;font-size:14px!important}
++.actions{height:47px;display:flex;justify-content:space-between;align-items:center}
++.sub{display:flex}
++.mini{height:36px;border:0;background:none;padding:0 10px;font:700 12px inherit;display:flex;align-items:center;gap:6px;color:#49514c}
++.mini svg{width:17px}
++.notice{font-size:10px;color:#177e50;font-weight:700}
++.primary{height:49px;width:100%;border:0;border-radius:13px;background:#177e50;color:#fff;font:800 15px inherit;display:flex;justify-content:center;align-items:center;gap:8px}
++.ad{width:320px;height:50px;margin:8px auto;border:1px solid #deddd7;border-radius:5px;background:#efeee9;color:#aaa9a2;display:grid;place-items:center;font-size:10px}
++
++</style></head><body><main class="app"><header class="top"><div class="title">수평계</div><div class="tools"><button class="ico" aria-label="기록"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></button><button class="ico" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-1-.5-1.3.7-2-2.1-2.1-2 .7-1.3-.5-1-2h-3l-1 2-1.3.5-2-.7-2.1 2.1.7 2-.5 1.3-2 1v3l2 1 .5 1.3-.7 2 2.1 2.1 2-.7 1.3.5 1 2h3l1-2 1.3-.5 2 .7 2.1-2.1-.7-2 .5-1.3z"/></svg></button></div></header><nav class="modes"><div class="mode on">바닥 수평 <span class="auto">자동</span></div><div class="mode">모서리 각도</div></nav>
++<section class="card toolcard"><div class="cardhead"><span>정밀 수평 판</span><span class="unit">측정 범위 ±5°</span></div><div class="toolboard"><svg class="round" viewBox="0 0 220 220"><circle cx="110" cy="110" r="104" fill="#fff" stroke="#cfd3ce"/><circle cx="110" cy="110" r="74" fill="none" stroke="#dfe2dd"/><circle cx="110" cy="110" r="44" fill="#edf5f0" stroke="#c3dacd"/><circle cx="110" cy="110" r="20" fill="none" stroke="#21875b" stroke-width="2"/><path d="M110 6v208M6 110h208" stroke="#bdc3be"/><g stroke="#8e9690"><path d="M110 6v10M110 204v10M6 110h10M204 110h10" stroke-width="2"/><path d="M36 36l8 8M176 176l8 8M184 36l-8 8M44 176l-8 8"/></g><path d="M110 110l35-13" stroke="#b86621" stroke-dasharray="3 3"/><circle cx="145" cy="97" r="16" fill="#fff" stroke="#b86621" stroke-width="3"/><circle cx="140" cy="92" r="4" fill="#f2d2b3"/><circle cx="110" cy="110" r="3" fill="#177e50"/></svg><svg class="vial-h" viewBox="0 0 190 33"><rect x="1" y="1" width="188" height="31" rx="15" fill="#fff" stroke="#cdd1cc"/><path d="M72 3v27M118 3v27" stroke="#b7bdb8"/><line x1="95" y1="4" x2="95" y2="29" stroke="#d5d8d4"/><circle cx="108" cy="16.5" r="11" fill="#fff" stroke="#b86621" stroke-width="2"/></svg><svg class="vial-v" viewBox="0 0 33 150"><rect x="1" y="1" width="31" height="148" rx="15" fill="#fff" stroke="#cdd1cc"/><path d="M3 56h27M3 94h27" stroke="#b7bdb8"/><line x1="4" y1="75" x2="29" y2="75" stroke="#d5d8d4"/><circle cx="16.5" cy="67" r="10" fill="#fff" stroke="#b86621" stroke-width="2"/></svg><span class="caption">높은 방향 69°</span></div></section>
++<section class="card reading"><div class="values"><div class="read"><div class="label">가로 · 좌우</div><div class="value orange">0.8<small>°</small></div></div><div class="read"><div class="label">세로 · 앞뒤</div><div class="value">0.3<small>°</small></div></div></div><div class="message"><span>오른쪽이 조금 높아요</span><span>수평까지 0.9°</span></div></section><section class="card metrics"><div class="metric"><span>기울기 합</span><strong>0.9<small>°</small></strong></div><div class="metric"><span>높은 방향</span><strong>→ 69<small>°</small></strong></div><div class="metric"><span>흔들림</span><strong class="ok">● 안정</strong></div></section>
++<div class="actions"><div class="sub"><button class="mini"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5M18 3v4h-4M20 12a8 8 0 01-14 5M6 21v-4h4"/></svg>정밀 보정</button><button class="mini"><svg viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 016 0v3"/></svg>값 고정</button></div><span class="notice">● 진동 켜짐</span></div><button class="primary"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-3-6 3z"/></svg>이 값 기록하기</button><div class="ad">광고</div></main></body></html>
+diff --git a/level/design/tokens.md b/level/design/tokens.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..6905c44763517dfcfbaa932453039648d7950dbc
+--- /dev/null
++++ b/level/design/tokens.md
+@@ -0,0 +1,31 @@
++# 수평계 UI 토큰
++
++## 색상
++- `surface/base` #F5F4EF · 따뜻한 회백 배경
++- `surface/card` #FFFFFF · 정보 카드
++- `text/primary` #202621 · 주 텍스트
++- `text/secondary` #7A817C · 보조 정보
++- `border/default` #DEDFD9 · 카드와 구획선
++- `accent/level` #177E50 · 수평 상태, 자동, 주 버튼
++- `accent/tilt` #B86621 · 기울어짐과 보정 안내
++- `accent/tilt-soft` #FFF5E9 · 기울어짐 상태 배경
++
++## 글자
++- 기본 글꼴: Noto Sans KR, sans-serif
++- 화면 이름 18px / 800
++- 카드 이름·모드 13px / 700–800
++- 측정값 40–42px / 850, tabular nums
++- 보조 값 17px / 850
++- 본문·버튼 12–15px / 700–800
++- 레이블·상태 9–11px / 500–700
++
++## 간격과 크기
++- 화면 좌우 여백 12px
++- 기본 간격 4px, 주요 간격 8px, 카드 내부 12px
++- 헤더 50px, 모드 전환 42px, 주 버튼 49px
++- 배너 광고 320×50px
++
++## 모서리와 선
++- 카드 15px, 내부 판 12px, 주 버튼 13px, 상태 영역 9px
++- 기본 테두리 1px, 선택·기포 강조 2–3px
++- 그림자는 선택 상태와 기포 위치 표현에만 매우 약하게 사용
+
+exec
+/bin/bash -lc 'node shot.cjs proto/v1.html proto/v1.png' in /home/tjd618/appbox/level/design
+exec
+/bin/bash -lc 'node shot.cjs proto/v2.html proto/v2.png' in /home/tjd618/appbox/level/design
+ succeeded in 1291ms:
+saved proto/v2.png
+
+ succeeded in 1329ms:
+saved proto/v1.png
+
+exec
+/bin/bash -lc "file proto/v1.png proto/v2.png; git status --short 2>/dev/null || true; grep -n '"'^.tools'"\\|"'^.top'"\\|"'^.app'"' proto/v2.html | head" in /home/tjd618/appbox/level/design
+ succeeded in 0ms:
+proto/v1.png: PNG image data, 824 x 1830, 8-bit/color RGB, non-interlaced
+proto/v2.png: PNG image data, 824 x 1830, 8-bit/color RGB, non-interlaced
+?? ../
+4:.app{width:412px;height:915px;margin:auto;background:#f5f4ef;padding:0 12px;overflow:hidden}
+5:.top{height:50px;display:flex;align-items:center;justify-content:space-between}
+7:.tools{display:flex;gap:4px;flex:0 0 76px;justify-content:flex-end}
+
+codex
+완성: 원형 기포판 중심의 [v1.html](/home/tjd618/appbox/level/design/proto/v1.html)과 공구형 배치의 [v2.html](/home/tjd618/appbox/level/design/proto/v2.html)을 제작했습니다.  
+검수본: [v1.png](/home/tjd618/appbox/level/design/proto/v1.png), [v2.png](/home/tjd618/appbox/level/design/proto/v2.png)을 412×915 기준으로 두 차례 캡처·보정했습니다.  
+하우스 스타일에 맞춰 작은 헤더, 촘촘한 정보 카드, 절제된 측정값, 보조 지표 3칸과 단일 녹색 CTA를 적용했습니다.  
+형광색·빨간 공·원색 화면을 배제하고 따뜻한 회백색, 흰 카드, 녹색 수평 상태와 주황색 기울기만 사용했습니다.  
+Flutter 이관용 색상·서체·간격·모서리 규칙은 [tokens.md](/home/tjd618/appbox/level/design/tokens.md)에 정리했습니다.
+tokens used
+49,840
+완성: 원형 기포판 중심의 [v1.html](/home/tjd618/appbox/level/design/proto/v1.html)과 공구형 배치의 [v2.html](/home/tjd618/appbox/level/design/proto/v2.html)을 제작했습니다.  
+검수본: [v1.png](/home/tjd618/appbox/level/design/proto/v1.png), [v2.png](/home/tjd618/appbox/level/design/proto/v2.png)을 412×915 기준으로 두 차례 캡처·보정했습니다.  
+하우스 스타일에 맞춰 작은 헤더, 촘촘한 정보 카드, 절제된 측정값, 보조 지표 3칸과 단일 녹색 CTA를 적용했습니다.  
+형광색·빨간 공·원색 화면을 배제하고 따뜻한 회백색, 흰 카드, 녹색 수평 상태와 주황색 기울기만 사용했습니다.  
+Flutter 이관용 색상·서체·간격·모서리 규칙은 [tokens.md](/home/tjd618/appbox/level/design/tokens.md)에 정리했습니다.
