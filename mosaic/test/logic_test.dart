@@ -158,7 +158,7 @@ void main() {
 
     test('시험 사진 읽기', () async {
       final p = await Photo.load(File('test/fixtures/group.jpg').readAsBytesSync());
-      expect(p.size, const Size(1800, 1200));
+      expect(p.size, const Size(1536, 1024));
     });
   });
 }

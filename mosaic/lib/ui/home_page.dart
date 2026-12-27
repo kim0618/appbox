@@ -163,49 +163,43 @@ class _PickCard extends StatelessWidget {
       );
 }
 
-/// 전·후 느낌을 보여 주는 작은 그림(실제 사진 대신 블록으로 그린다).
+/// 전·후 예시: 가상 인물 사진(실존 인물 아님) 원본과 얼굴 모자이크.
 class _Preview extends StatelessWidget {
   const _Preview();
   @override
-  Widget build(BuildContext context) => AspectRatio(
-        aspectRatio: 2.4,
-        child: ClipRRect(borderRadius: BorderRadius.circular(12), child: CustomPaint(painter: _PreviewPainter())),
-      );
+  Widget build(BuildContext context) => Row(children: [
+        const Expanded(child: _Photo('assets/hero_before.jpg', '원본')),
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 8),
+          child: Icon(Icons.arrow_forward_rounded, color: C.accent, size: 22),
+        ),
+        const Expanded(child: _Photo('assets/hero_after.jpg', '얼굴 자동 가림', accent: true)),
+      ]);
 }
 
-class _PreviewPainter extends CustomPainter {
+class _Photo extends StatelessWidget {
+  const _Photo(this.asset, this.label, {this.accent = false});
+  final String asset, label;
+  final bool accent;
   @override
-  void paint(Canvas c, Size s) {
-    c.drawRect(Offset.zero & s, Paint()..color = const Color(0xFF26282F));
-    // 왼쪽 반: 부드러운 원(얼굴), 오른쪽 반: 같은 원을 블록으로
-    final r = s.height * 0.28;
-    final left = Offset(s.width * 0.27, s.height * 0.52);
-    final right = Offset(s.width * 0.73, s.height * 0.52);
-    c.drawCircle(left, r, Paint()..color = const Color(0xFFD9B49A));
-    c.drawCircle(left.translate(0, r * 1.9), r * 1.25, Paint()..color = const Color(0xFF4F5A78));
-    c.drawCircle(right.translate(0, r * 1.9), r * 1.25, Paint()..color = const Color(0xFF4F5A78));
-    final b = r / 3.2;
-    for (var y = -4; y < 4; y++) {
-      for (var x = -4; x < 4; x++) {
-        final o = right.translate(x * b, y * b);
-        final d = (o.translate(b / 2, b / 2) - right).distance;
-        if (d > r * 1.02) continue;
-        final t = ((x * 7 + y * 3 + 40) % 4) / 9;
-        c.drawRect(Rect.fromLTWH(o.dx, o.dy, b, b), Paint()..color = Color.lerp(const Color(0xFFD9B49A), const Color(0xFF8C6F60), t)!);
-      }
-    }
-    final arrow = Paint()
-      ..color = C.accent
-      ..strokeWidth = 2.5
-      ..strokeCap = StrokeCap.round
-      ..style = PaintingStyle.stroke;
-    final m = Offset(s.width / 2, s.height / 2);
-    c.drawLine(m.translate(-12, 0), m.translate(12, 0), arrow);
-    c.drawPath(Path()..moveTo(m.dx + 5, m.dy - 7)..lineTo(m.dx + 12, m.dy)..lineTo(m.dx + 5, m.dy + 7), arrow);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  Widget build(BuildContext context) => AspectRatio(
+        aspectRatio: 1,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: Stack(fit: StackFit.expand, children: [
+            Image.asset(asset, fit: BoxFit.cover),
+            Positioned(
+              left: 8,
+              bottom: 8,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(color: accent ? C.accent : const Color(0xCC111215), borderRadius: BorderRadius.circular(10)),
+                child: Text(label, style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: Colors.white)),
+              ),
+            ),
+          ]),
+        ),
+      );
 }
 
 class _Tag extends StatelessWidget {

@@ -26,3 +26,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/hero_before.jpg
+    - assets/hero_after.jpg

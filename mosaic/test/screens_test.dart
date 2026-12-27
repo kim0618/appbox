@@ -40,16 +40,25 @@ Future<void> shot(WidgetTester t, Widget w, String name, {int settle = 4, bool s
   await t.pump(const Duration(seconds: 1));
 }
 
-// test/fixtures/group.jpg(1800x1200, 가상 인물 4명) 얼굴 자리
+// 시험 사진(코덱스로 만든 가상 인물, 실존 인물 아님) 얼굴 자리
+// group.jpg 1536x1024: 카페 친구 4명
 const groupFaces = [
-  Rect.fromLTRB(125, 470, 415, 860),
-  Rect.fromLTRB(545, 440, 815, 830),
-  Rect.fromLTRB(970, 500, 1235, 870),
-  Rect.fromLTRB(1395, 440, 1690, 850),
+  Rect.fromLTRB(118, 215, 440, 560),
+  Rect.fromLTRB(545, 290, 735, 490),
+  Rect.fromLTRB(862, 245, 1058, 440),
+  Rect.fromLTRB(1165, 375, 1440, 650),
+];
+// street.jpg 1086x1448: 셀카 찍는 사람 + 뒤에 지나가는 3명
+const streetFaces = [
+  Rect.fromLTRB(300, 260, 720, 690),
+  Rect.fromLTRB(60, 100, 175, 215),
+  Rect.fromLTRB(735, 175, 815, 265),
+  Rect.fromLTRB(950, 110, 1050, 220),
 ];
 
 late Directory dir;
 late Photo group;
+late Photo street;
 
 void main() {
   setUpAll(() async {
@@ -66,6 +75,7 @@ void main() {
   testWidgets('00 준비', (t) async {
     await t.runAsync(() async {
       group = await Photo.load(File('test/fixtures/group.jpg').readAsBytesSync());
+      street = await Photo.load(File('test/fixtures/street.jpg').readAsBytesSync());
     });
   });
 
@@ -76,7 +86,7 @@ void main() {
   testWidgets('02 editor 얼굴', (t) async {
     await shot(
       t,
-      EditorPage(path: '', debugPhoto: group, debugFaces: groupFaces, debugSetup: (s) => s.edit!.faces[3].on = false),
+      EditorPage(path: '', debugPhoto: street, debugFaces: streetFaces, debugSetup: (s) => s.edit!.faces[0].on = false), // 내 얼굴은 남기고 뒤 사람만
       '02_editor_faces',
       settle: 8,
     );
@@ -98,7 +108,7 @@ void main() {
           }
           e.faces[0].on = true;
           // 셋째 사람 눈을 손으로 칠한 선
-          e.strokes.add(Stroke(width: 110, points: [for (var x = 990.0; x <= 1220; x += 20) Offset(x, 660 + (x - 990) * 0.02)]));
+          e.strokes.add(Stroke(width: 75, points: [for (var x = 870.0; x <= 1050; x += 15) Offset(x, 300 + (x - 870) * 0.01)]));
           s.tool = Tool.brush;
         },
       ),
@@ -121,9 +131,12 @@ void main() {
     await t.runAsync(() async {
       final e = Edit(size: group.size, faces: [for (final r in groupFaces) FaceRegion(r)])..effect = Effect.blur;
       await Store.save(await exportJpg(group, e));
-      final e2 = Edit(size: group.size, faces: [for (final r in groupFaces.take(2)) FaceRegion(r)])..effect = Effect.fill;
+      final e2 = Edit(size: street.size, faces: [for (final r in streetFaces.skip(1)) FaceRegion(r)]);
       await Future.delayed(const Duration(milliseconds: 5));
-      await Store.save(await exportJpg(group, e2));
+      await Store.save(await exportJpg(street, e2));
+      final e3 = Edit(size: group.size, faces: [for (final r in groupFaces.take(2)) FaceRegion(r)])..effect = Effect.fill;
+      await Future.delayed(const Duration(milliseconds: 5));
+      await Store.save(await exportJpg(group, e3));
     });
     await shot(t, const HomePage(), '05_home_recent', settle: 6);
   });
@@ -133,7 +146,7 @@ void main() {
   });
 
   testWidgets('07 editor 짧은 화면(360x720)', (t) async {
-    await shot(t, EditorPage(path: '', debugPhoto: group, debugFaces: groupFaces), '07_editor_short', settle: 8, short: true);
+    await shot(t, EditorPage(path: '', debugPhoto: street, debugFaces: streetFaces), '07_editor_short', settle: 8, short: true);
   });
 
   tearDownAll(() {
