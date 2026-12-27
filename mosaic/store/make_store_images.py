@@ -54,10 +54,14 @@ if os.path.exists(icon_path):
     im.paste(icon, (70, 100), m)
     d.text((70, 280), '모자이크', font=ImageFont.truetype(BOLD, 60), fill=WHITE)
     d.text((72, 370), '얼굴 자동 모자이크·블러', font=ImageFont.truetype(BOLD, 36), fill=VIOLET)
-    g = Image.open(f'{D}/raw/02_editor_faces.png').convert('RGB').crop((0, 470, 824, 1050))
-    gw = 470; gh = int(g.height * gw / g.width)
+    # 오른쪽: 홈 예시와 같은 사진의 원본 → 가린 결과
+    g = Image.new('RGB', (520, 250), BG2)
+    for i, n in enumerate(['hero_before', 'hero_after']):
+        g.paste(Image.open(f'{D}/../assets/{n}.jpg').convert('RGB').resize((240, 240), Image.LANCZOS), (i * 280, 5))
+    ImageDraw.Draw(g).text((247, 100), '→', font=ImageFont.truetype(BOLD, 40), fill=VIOLET)
+    gw, gh = g.size
     g = g.resize((gw, gh), Image.LANCZOS)
-    gm = Image.new('L', (gw, gh), 0); ImageDraw.Draw(gm).rounded_rectangle((0, 0, gw - 1, gh - 1), 24, fill=255)
+    gm = Image.new('L', (gw, gh), 0); ImageDraw.Draw(gm).rectangle((0, 0, gw - 1, gh - 1), fill=255)
     im.paste(g, (W - gw - 40, (H - gh) // 2), gm)
     im.save(f'{D}/play/feature_1024x500.png', optimize=True)
 else:

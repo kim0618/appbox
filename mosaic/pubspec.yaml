@@ -23,9 +23,19 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
   assets:
     - assets/hero_before.jpg
     - assets/hero_after.jpg
+
+# 앱 아이콘: dart run flutter_launcher_icons (원본 assets/icon/, 파일은 tools/make_icon_assets.py로 만듦)
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/icon/icon.png
+  adaptive_icon_background: "#7A66F0"
+  adaptive_icon_foreground: assets/icon/foreground.png
+  min_sdk_android: 24
